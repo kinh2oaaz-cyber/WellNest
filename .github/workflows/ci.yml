@@ -47,6 +47,34 @@ jobs:
       - name: Install dependencies
         run: uv sync --frozen
 
+      - name: Prepare Supabase auth stub for CI
+        # The production database is Supabase, which provides the auth schema
+        # and the anon/authenticated roles. The CI Postgres container does not,
+        # so create the minimal equivalents before running migrations.
+        env:
+          PG_URL: postgresql://postgres:postgres@localhost:5432/wellnest_test
+        run: |
+          psql "$PG_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          do $$
+          begin
+            if not exists (select from pg_roles where rolname = 'anon') then
+              create role anon nologin;
+            end if;
+            if not exists (select from pg_roles where rolname = 'authenticated') then
+              create role authenticated nologin;
+            end if;
+          end
+          $$;
+          create schema if not exists auth;
+          create table if not exists auth.users (
+            id uuid primary key,
+            email text,
+            raw_user_meta_data jsonb
+          );
+          create or replace function auth.uid() returns uuid
+            language sql stable as 'select null::uuid';
+          SQL
+
       - name: Apply database migrations
         run: uv run alembic upgrade head
 
