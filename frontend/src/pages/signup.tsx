@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../services/api'
 import { AuthLayout } from '../components/auth/AuthLayout'
+import { OAuthButtons } from '../components/auth/OAuthButtons'
 
 export const SignUp = () => {
   const [name, setName] = React.useState('')
@@ -75,6 +76,8 @@ export const SignUp = () => {
           Account created! If email confirmation is enabled, check your inbox before signing in.
         </div>
       )}
+
+      <OAuthButtons onError={setError} />
 
       <form className="space-y-4" onSubmit={handleSubmit}>
         <div>

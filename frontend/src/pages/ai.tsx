@@ -16,6 +16,8 @@ import {
   User,
   Bot,
   BookOpen,
+  Check,
+  Copy,
 } from 'lucide-react'
 import { apiFetch } from '../services/api'
 
@@ -116,6 +118,32 @@ const MessageBody = ({ content }: { content: string }) => {
         )
       })}
     </div>
+  )
+}
+
+function CopyButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false)
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1500)
+    } catch {
+      // Clipboard unavailable (for example on an insecure origin).
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 hover:bg-soft-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
+      aria-label={copied ? 'Response copied' : 'Copy response'}
+    >
+      {copied ? <Check className="h-3 w-3" aria-hidden="true" /> : <Copy className="h-3 w-3" aria-hidden="true" />}
+      {copied ? 'Copied' : 'Copy'}
+    </button>
   )
 }
 
@@ -436,14 +464,17 @@ export const AIAssistant = () => {
                       </div>
                     )}
 
-                    <p className={`text-[11px] text-secondary-text mt-1 ${m.role === 'user' ? 'text-right' : ''}`}>
-                      {m.role === 'user' ? 'You' : 'WellNest AI'} · {formatTime(m.created_at)}
-                      {m.safety_flag && (
-                        <span className="ml-2 inline-flex items-center gap-1 text-amber-700">
-                          <ShieldAlert className="w-3 h-3" aria-hidden="true" /> safety guidance
-                        </span>
-                      )}
-                    </p>
+                    <div className={`mt-1 flex items-center gap-2 text-[11px] text-secondary-text ${m.role === 'user' ? 'justify-end' : ''}`}>
+                      <p>
+                        {m.role === 'user' ? 'You' : 'WellNest AI'} · {formatTime(m.created_at)}
+                        {m.safety_flag && (
+                          <span className="ml-2 inline-flex items-center gap-1 text-status-warning">
+                            <ShieldAlert className="w-3 h-3" aria-hidden="true" /> safety guidance
+                          </span>
+                        )}
+                      </p>
+                      {m.role === 'assistant' && <CopyButton text={m.content} />}
+                    </div>
                   </div>
                   {m.role === 'user' && (
                     <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0" aria-hidden="true">

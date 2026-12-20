@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../services/api'
 import { AuthLayout } from '../components/auth/AuthLayout'
+import { OAuthButtons } from '../components/auth/OAuthButtons'
 
 export const SignIn = () => {
   const [email, setEmail] = React.useState('')
@@ -50,6 +51,8 @@ export const SignIn = () => {
           {error}
         </div>
       )}
+
+      <OAuthButtons onError={setError} />
 
       <form className="space-y-4" onSubmit={handleLogin}>
         <div>
