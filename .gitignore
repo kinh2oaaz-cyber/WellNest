@@ -50,3 +50,5 @@ quick_test.py
 # Local env files (backend/.env, frontend/.env.local)
 .env.*
 !.env.example
+# Public production frontend config (no secrets - publishable key only)
+!frontend/.env.production

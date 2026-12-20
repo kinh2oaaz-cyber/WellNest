@@ -44,11 +44,8 @@ jobs:
         env:
           # Repository project site: https://<owner>.github.io/WellNest/
           VITE_BASE_PATH: /WellNest/
-          # Public frontend configuration (repository variables - never secrets).
-          # VITE_API_ORIGIN: https://<ref>.supabase.co/functions/v1/api
-          VITE_API_ORIGIN: ${{ vars.VITE_API_ORIGIN }}
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          # Public frontend configuration lives in frontend/.env.production
+          # (publishable values only - no secrets).
         run: npm run build
 
       - name: Configure Pages
