@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+# Private application areas
+Disallow: /WellNest/signin
+Disallow: /WellNest/signup
+Disallow: /WellNest/forgot-password
+Disallow: /WellNest/reset-password
+Disallow: /WellNest/dashboard
+Disallow: /WellNest/moods
+Disallow: /WellNest/habits
+Disallow: /WellNest/ai
+Disallow: /WellNest/analytics
+
+Sitemap: https://kinh2oaaz-cyber.github.io/WellNest/sitemap.xml

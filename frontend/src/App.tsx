@@ -1,22 +1,28 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate } from 'react-router-dom'
-import { SignIn } from './pages/signin'
-import { SignUp } from './pages/signup'
-import { Home } from './pages/home'
-import { About } from './pages/about'
-import { Explore } from './pages/explore'
-import { HealthLibrary } from './pages/library'
-import { Contact } from './pages/contact'
-import { Dashboard } from './pages/dashboard'
-import { Moods } from './pages/moods'
-import { Habits } from './pages/habits'
-import { SelfCare } from './pages/selfcare'
-import { ArticleDetail } from './pages/article'
-import { AIAssistant } from './pages/ai'
-import { Analytics } from './pages/analytics'
-import { ForgotPassword } from './pages/forgot-password'
-import { ResetPassword } from './pages/reset-password'
 import { appBasePath, supabase } from './services/api'
+import { Header } from './components/layout/Header'
+import { Footer } from './components/layout/Footer'
+import { BackgroundVideo } from './components/layout/BackgroundVideo'
+import { usePageMeta } from './hooks/usePageMeta'
+
+// Route-level code splitting keeps the initial bundle small.
+const Home = React.lazy(() => import('./pages/home').then((m) => ({ default: m.Home })))
+const About = React.lazy(() => import('./pages/about').then((m) => ({ default: m.About })))
+const Explore = React.lazy(() => import('./pages/explore').then((m) => ({ default: m.Explore })))
+const HealthLibrary = React.lazy(() => import('./pages/library').then((m) => ({ default: m.HealthLibrary })))
+const ArticleDetail = React.lazy(() => import('./pages/article').then((m) => ({ default: m.ArticleDetail })))
+const Contact = React.lazy(() => import('./pages/contact').then((m) => ({ default: m.Contact })))
+const SelfCare = React.lazy(() => import('./pages/selfcare').then((m) => ({ default: m.SelfCare })))
+const SignIn = React.lazy(() => import('./pages/signin').then((m) => ({ default: m.SignIn })))
+const SignUp = React.lazy(() => import('./pages/signup').then((m) => ({ default: m.SignUp })))
+const ForgotPassword = React.lazy(() => import('./pages/forgot-password').then((m) => ({ default: m.ForgotPassword })))
+const ResetPassword = React.lazy(() => import('./pages/reset-password').then((m) => ({ default: m.ResetPassword })))
+const Dashboard = React.lazy(() => import('./pages/dashboard').then((m) => ({ default: m.Dashboard })))
+const Moods = React.lazy(() => import('./pages/moods').then((m) => ({ default: m.Moods })))
+const Habits = React.lazy(() => import('./pages/habits').then((m) => ({ default: m.Habits })))
+const AIAssistant = React.lazy(() => import('./pages/ai').then((m) => ({ default: m.AIAssistant })))
+const Analytics = React.lazy(() => import('./pages/analytics').then((m) => ({ default: m.Analytics })))
 
 const PUBLIC_PAGES = [
   '/',
@@ -35,9 +41,17 @@ const PUBLIC_PAGES = [
 const isPublicPath = (pathname: string) =>
   PUBLIC_PAGES.includes(pathname) || pathname.startsWith('/library/')
 
+const RouteFallback = () => (
+  <div className="page-container py-16 text-center" aria-busy="true" aria-live="polite">
+    <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-soft-sage border-t-primary-green" aria-hidden="true" />
+    <p className="text-body-sm text-secondary-text">Loading…</p>
+  </div>
+)
+
 const AppContent = () => {
   const navigate = useNavigate()
   const location = useLocation()
+  usePageMeta()
   const [authChecked, setAuthChecked] = React.useState(false)
   const [authError, setAuthError] = React.useState<string | null>(null)
   const [authRetry, setAuthRetry] = React.useState(0)
@@ -46,9 +60,7 @@ const AppContent = () => {
   // The access token is verified server-side again on every API request.
   React.useEffect(() => {
     const currentPath = location.pathname
-    const isPublicPage = isPublicPath(currentPath)
-
-    if (isPublicPage) {
+    if (isPublicPath(currentPath)) {
       setAuthChecked(true)
       setAuthError(null)
       return
@@ -91,91 +103,53 @@ const AppContent = () => {
     return () => data.subscription.unsubscribe()
   }, [navigate])
 
-  const isAuthPage = ['/signin', '/signup', '/forgot-password', '/reset-password'].includes(location.pathname)
   const isPublicPage = isPublicPath(location.pathname)
 
   return (
-    <div className="min-h-screen bg-background-soft">
-      <nav className="bg-white border-b border-gray-200 shadow-sm">
-        <div className="max-w-7xl mx-auto py-4 px-6 flex items-center justify-between flex-wrap">
-          <a href="/" className="font-serif text-2xl font-bold text-gray-900">WellNest</a>
+    <div className="flex min-h-screen flex-col bg-background-soft">
+      <BackgroundVideo />
+      <Header />
 
-          <div className="hidden md:flex items-center gap-4">
-            <a href="/" className="font-serif text-gray-600 hover:text-green-800 transition-colors">Home</a>
-            <a href="/about" className="font-serif text-gray-600 hover:text-green-800 transition-colors">About</a>
-            <a href="/explore" className="font-serif text-gray-600 hover:text-green-800 transition-colors">Explore</a>
-            <a href="/library" className="font-serif text-gray-600 hover:text-green-800 transition-colors">Health Library</a>
-            <a href="/self-care" className="font-serif text-gray-600 hover:text-green-800 transition-colors">Self-Care</a>
-          </div>
-
-          <div className="flex items-center gap-3">
-            {!isAuthPage ? (
-              <>
-                <a href="/dashboard" className="font-serif text-gray-600 hover:text-green-800 transition-colors">Dashboard</a>
-                <a href="/moods" className="font-serif text-gray-600 hover:text-green-800 transition-colors">Mood Tracker</a>
-                <a href="/habits" className="font-serif text-gray-600 hover:text-green-800 transition-colors">Healthy Habits</a>
-                <a href="/ai" className="font-serif text-gray-600 hover:text-green-800 transition-colors">WellNest AI</a>
-                <a href="/analytics" className="font-serif text-gray-600 hover:text-green-800 transition-colors">Analytics</a>
-                <button
-                  onClick={() => {
-                    // Revokes the Supabase refresh token and clears the local session.
-                    supabase.auth.signOut().finally(() => {
-                      navigate('/signin', { replace: true })
-                    })
-                  }}
-                  className="font-serif text-sm text-green-800 hover:text-red-600 transition-colors"
-                >
-                  Sign Out
-                </button>
-              </>
-            ) : (
-              <>
-                <a href="/signin" className="font-serif text-gray-600 hover:text-green-800 transition-colors">Sign In</a>
-                <a href="/signup" className="font-serif text-gray-600 hover:text-green-800 transition-colors">Sign Up</a>
-              </>
-            )}
-          </div>
-        </div>
-      </nav>
-
-      <main className="py-6">
-        {/* Avoid flashing protected content while auth is being verified */}
+      <div className="flex-1 py-6 sm:py-8">
         {!isPublicPage && !authChecked ? (
-          <div className="max-w-3xl mx-auto p-8 text-secondary-text">Checking your session...</div>
+          <div className="page-container py-12 text-body text-secondary-text" aria-busy="true">
+            Checking your session…
+          </div>
         ) : !isPublicPage && authError ? (
-          <div className="max-w-3xl mx-auto p-8">
-            <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-              <h2 className="font-serif text-xl font-bold text-primary-text mb-2">Session check unavailable</h2>
-              <p className="text-secondary-text mb-4">{authError}</p>
-              <button
-                onClick={() => setAuthRetry((n) => n + 1)}
-                className="bg-primary-green text-white px-4 py-2 rounded-lg font-medium hover:opacity-90"
-              >
+          <div className="page-container py-12">
+            <div className="card card-pad max-w-xl">
+              <h1 className="section-title mb-2">Session check unavailable</h1>
+              <p className="body-text mb-4">{authError}</p>
+              <button type="button" onClick={() => setAuthRetry((n) => n + 1)} className="btn btn-primary">
                 Retry
               </button>
             </div>
           </div>
         ) : (
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/explore" element={<Explore />} />
-            <Route path="/library" element={<HealthLibrary />} />
-            <Route path="/library/:slug" element={<ArticleDetail />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/self-care" element={<SelfCare />} />
-            <Route path="/signin" element={<SignIn />} />
-            <Route path="/signup" element={<SignUp />} />
-            <Route path="/forgot-password" element={<ForgotPassword />} />
-            <Route path="/reset-password" element={<ResetPassword />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/moods" element={<Moods />} />
-            <Route path="/habits" element={<Habits />} />
-            <Route path="/ai" element={<AIAssistant />} />
-            <Route path="/analytics" element={<Analytics />} />
-          </Routes>
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/explore" element={<Explore />} />
+              <Route path="/library" element={<HealthLibrary />} />
+              <Route path="/library/:slug" element={<ArticleDetail />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/self-care" element={<SelfCare />} />
+              <Route path="/signin" element={<SignIn />} />
+              <Route path="/signup" element={<SignUp />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/moods" element={<Moods />} />
+              <Route path="/habits" element={<Habits />} />
+              <Route path="/ai" element={<AIAssistant />} />
+              <Route path="/analytics" element={<Analytics />} />
+            </Routes>
+          </Suspense>
         )}
-      </main>
+      </div>
+
+      <Footer />
     </div>
   )
 }
