@@ -56,7 +56,8 @@ export const Header = () => {
   const signedIn = Boolean(sessionEmail)
 
   return (
-    <header className="relative z-40 border-b border-soft-border bg-surface-white/95 backdrop-blur">
+    <>
+      <header className="relative z-40 border-b border-soft-border bg-surface-white/95 backdrop-blur">
       <div className="page-container flex flex-wrap items-center justify-between gap-3 py-3">
         <Link
           to="/"
@@ -111,7 +112,9 @@ export const Header = () => {
         </button>
       </div>
 
-      {/* Mobile drawer */}
+      </header>
+
+      {/* Mobile drawer (outside the blurred header so position:fixed is viewport-based) */}
       {menuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
@@ -172,6 +175,6 @@ export const Header = () => {
           </div>
         </div>
       )}
-    </header>
+    </>
   )
 }
