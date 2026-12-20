@@ -1,10 +1,11 @@
 name: Deploy Frontend to GitHub Pages
 
-# Manual trigger only until the project owner approves public deployment.
-# After approval, add:
-#   push:
-#     branches: [main]
 on:
+  # Deploy only after the CI workflow succeeds on main (failed tests block deployment).
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -19,6 +20,7 @@ concurrency:
 jobs:
   build:
     name: Build frontend
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
 
     defaults:
@@ -42,9 +44,11 @@ jobs:
         env:
           # Repository project site: https://<owner>.github.io/WellNest/
           VITE_BASE_PATH: /WellNest/
-          # Origin of the deployed FastAPI backend (repository variable).
-          # Must include the API origin, e.g. https://api.example.com
+          # Public frontend configuration (repository variables - never secrets).
+          # VITE_API_ORIGIN: https://<ref>.supabase.co/functions/v1/api
           VITE_API_ORIGIN: ${{ vars.VITE_API_ORIGIN }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
         run: npm run build
 
       - name: Configure Pages

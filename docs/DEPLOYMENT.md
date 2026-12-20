@@ -67,6 +67,22 @@ Expected URL: `https://kinh2oaaz-cyber.github.io/WellNest/`
 
 Without a deployed API, the site loads but data features show honest error states - no mock data is used.
 
+### Repository variables for the production build
+
+| Variable | Value |
+|---|---|
+| `VITE_API_ORIGIN` | `https://rqizvnitbdovchdwzytf.supabase.co/functions/v1/api` |
+| `VITE_SUPABASE_URL` | `https://rqizvnitbdovchdwzytf.supabase.co` |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | the project's publishable/anon key (public) |
+
+### Password recovery (Supabase dashboard)
+
+In Supabase → Authentication → URL Configuration set:
+- **Site URL:** `https://kinh2oaaz-cyber.github.io/WellNest/`
+- **Redirect URLs:** `https://kinh2oaaz-cyber.github.io/WellNest/reset-password` and `http://localhost:5173/reset-password`
+
+Configure SMTP under Authentication → Emails for actual delivery. Until SMTP is configured, reset emails cannot be delivered and the UI only shows the generic confirmation message.
+
 ## 6. Repository
 
 - Local repository: branch `master`, **no commits yet**, **no remote configured**.

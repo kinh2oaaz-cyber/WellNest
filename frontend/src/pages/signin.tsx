@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { supabase } from '../services/api'
 
 export const SignIn = () => {
@@ -80,7 +81,11 @@ export const SignIn = () => {
           </button>
         </form>
 
-
+        <p className="mt-3 text-sm">
+          <Link to="/forgot-password" className="text-green-800 underline underline-offset-2">
+            Forgot password?
+          </Link>
+        </p>
 
         {redirect && (
           <p className="font-serif text-center text-green-800 mt-4">

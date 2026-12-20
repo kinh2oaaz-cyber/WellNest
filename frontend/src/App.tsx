@@ -14,9 +14,22 @@ import { SelfCare } from './pages/selfcare'
 import { ArticleDetail } from './pages/article'
 import { AIAssistant } from './pages/ai'
 import { Analytics } from './pages/analytics'
+import { ForgotPassword } from './pages/forgot-password'
+import { ResetPassword } from './pages/reset-password'
 import { appBasePath, supabase } from './services/api'
 
-const PUBLIC_PAGES = ['/', '/about', '/explore', '/library', '/contact', '/self-care', '/signin', '/signup']
+const PUBLIC_PAGES = [
+  '/',
+  '/about',
+  '/explore',
+  '/library',
+  '/contact',
+  '/self-care',
+  '/signin',
+  '/signup',
+  '/forgot-password',
+  '/reset-password',
+]
 
 // Public educational content (e.g. /library/{slug}) is accessible without registration.
 const isPublicPath = (pathname: string) =>
@@ -78,7 +91,7 @@ const AppContent = () => {
     return () => data.subscription.unsubscribe()
   }, [navigate])
 
-  const isAuthPage = location.pathname === '/signin' || location.pathname === '/signup'
+  const isAuthPage = ['/signin', '/signup', '/forgot-password', '/reset-password'].includes(location.pathname)
   const isPublicPage = isPublicPath(location.pathname)
 
   return (
@@ -153,6 +166,8 @@ const AppContent = () => {
             <Route path="/self-care" element={<SelfCare />} />
             <Route path="/signin" element={<SignIn />} />
             <Route path="/signup" element={<SignUp />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/moods" element={<Moods />} />
             <Route path="/habits" element={<Habits />} />
