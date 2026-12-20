@@ -37,10 +37,10 @@ jobs:
         working-directory: backend
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v10
         with:
           python-version: "3.14"
 
@@ -82,7 +82,20 @@ jobs:
         run: uv run python seed_articles.py
 
       - name: Run test suite
-        run: uv run pytest tests/ -q
+        run: |
+          uv run pytest tests/ -q --tb=short > pytest-output.txt 2>&1 || code=$?
+          cat pytest-output.txt
+          exit ${code:-0}
+
+      - name: Publish test output
+        if: always()
+        run: |
+          {
+            echo '### Pytest output (last 150 lines)'
+            echo '```'
+            tail -n 150 pytest-output.txt || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
   frontend:
     name: Frontend build
@@ -93,10 +106,10 @@ jobs:
         working-directory: frontend
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Set up Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
