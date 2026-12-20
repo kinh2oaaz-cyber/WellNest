@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { Angry, Frown, Laugh, Meh, Smile } from 'lucide-react'
 import { apiFetch } from '../services/api'
 
 // Mood scale definitions matching backend
 const MOOD_SCALE = [
-  { level: 5, label: 'Very Happy', icon: 'ðŸ˜Š', color: '#8BC34A' },
-  { level: 4, label: 'Happy', icon: 'ðŸ™‚', color: '#4CAF50' },
-  { level: 3, label: 'Neutral', icon: 'ðŸ˜', color: '#FFC107' },
-  { level: 2, label: 'Sad', icon: 'â˜¹ï¸', color: '#FF9800' },
-  { level: 1, label: 'Very Sad', icon: 'ðŸ˜¢', color: '#F44336' },
+  { level: 5, label: 'Very Happy', Icon: Laugh, color: '#8BC34A' },
+  { level: 4, label: 'Happy', Icon: Smile, color: '#4CAF50' },
+  { level: 3, label: 'Neutral', Icon: Meh, color: '#FFC107' },
+  { level: 2, label: 'Sad', Icon: Frown, color: '#FF9800' },
+  { level: 1, label: 'Very Sad', Icon: Angry, color: '#F44336' },
 ]
 
 export const Moods = () => {
@@ -358,13 +359,15 @@ export const Moods = () => {
                           if (editingEntryId) setEditingMood(mood.level)
                           else setSelectedMood(mood.level)
                         }}
-                        className={`flex flex-col items-center gap-2 px-6 py-4 rounded-xl border transition-all ${
+                        className={`flex flex-col items-center gap-2 rounded-control border px-6 py-4 transition-all ${
                           isSelected
-                            ? `border-2 border-${mood.color.replace('#', '')} bg-${mood.color.replace('#', '')}20 text-white shadow-md`
-                            : 'border-gray-200 text-gray-600 hover:border-green-200 hover:bg-green-50'
+                            ? 'border-2 text-primary-text shadow-md'
+                            : 'border-input-border text-secondary-text hover:border-primary-green hover:bg-soft-mint'
                         }`}
+                        style={isSelected ? { borderColor: mood.color, backgroundColor: `${mood.color}14` } : undefined}
+                        aria-pressed={isSelected}
                       >
-                        <span className="text-3xl">{mood.icon}</span>
+                        <mood.Icon className="h-8 w-8" aria-hidden="true" />
                         <span className="font-medium text-sm">{mood.label}</span>
                       </button>
                     )
@@ -468,7 +471,7 @@ export const Moods = () => {
                             const info = getMoodInfo(entry.mood_level)
                             return (
                               <span className="flex items-center gap-2">
-                                <span>{info.icon}</span>
+                                <info.Icon className="h-5 w-5" aria-hidden="true" />
                                 <span className="font-medium">{info.label}</span>
                               </span>
                             )
@@ -558,8 +561,10 @@ export const Moods = () => {
                     <span className={`text-sm font-medium ${
                       isToday ? 'text-green-800 font-bold' : 'text-gray-700'
                     }`}>{day.day}</span>
-                    {moodEntry && (
-                      <span className="text-xs mt-1" aria-hidden="true">{moodInfo!.icon}</span>
+                    {moodEntry && moodInfo && (
+                      <span className="mt-1" aria-hidden="true">
+                        <moodInfo.Icon className="h-3.5 w-3.5" />
+                      </span>
                     )}
                   </>
                 )

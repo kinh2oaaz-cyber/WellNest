@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { Activity, CheckCircle2, Droplets, Flower2, Leaf, Moon } from 'lucide-react'
 import { apiFetch, apiUrl } from '../services/api'
 
 // Habit categories matching backend
 const HABIT_CATEGORIES = [
-  { value: 'Hydration', label: 'Hydration', icon: 'ðŸ’§', color: '#4CAF50' },
-  { value: 'Sleep', label: 'Sleep', icon: 'ðŸŒ™', color: '#9C27B0' },
-  { value: 'Physical Activity', label: 'Physical Activity', icon: 'ðŸƒ', color: '#2196F3' },
-  { value: 'Mindfulness', label: 'Mindfulness', icon: 'ðŸ§˜', color: '#FF9800' },
-  { value: 'Personal', label: 'Personal', icon: 'â­', color: '#795548' },
+  { value: 'Hydration', label: 'Hydration', Icon: Droplets, color: '#4CAF50' },
+  { value: 'Sleep', label: 'Sleep', Icon: Moon, color: '#9C27B0' },
+  { value: 'Physical Activity', label: 'Physical Activity', Icon: Activity, color: '#2196F3' },
+  { value: 'Mindfulness', label: 'Mindfulness', Icon: Flower2, color: '#FF9800' },
+  { value: 'Personal', label: 'Personal', Icon: Leaf, color: '#795548' },
 ]
 
 // Valid frequencies
@@ -498,7 +499,7 @@ export const Habits = () => {
                     return (
                       <div key={habit.id} className="flex items-center justify-between p-4 rounded-lg border border-gray-200 hover:border-green-200 transition-colors cursor-pointer" onClick={() => startTracking(habit.id)}>
                         <div className="flex items-center gap-4">
-                          <span className="text-2xl">{categoryInfo.icon}</span>
+                          <span className="text-2xl"><categoryInfo.Icon className="h-6 w-6" aria-hidden="true" /></span>
                           <div>
                             <p className="font-serif font-medium text-gray-900">{habit.name}</p>
                             <p className="font-serif text-xs text-secondary-text">{habit.frequency === 'weekly' ? 'Weekly goal' : 'Daily goal'}</p>
@@ -512,7 +513,7 @@ export const Habits = () => {
                         <div className="flex items-center gap-3">
                           {isCompleted ? (
                             <span className="flex items-center gap-2 text-green-800 font-medium">
-                              âœ… Completed
+                              <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Completed
                             </span>
                           ) : (
                             <button
@@ -618,7 +619,7 @@ export const Habits = () => {
                     <div key={habit.id} className="bg-white rounded-xl p-6 shadow-sm border border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div className="flex items-center gap-4 flex-1 min-w-0">
                         <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${categoryInfo.color}20`}>
-                          <span className="text-xl">{categoryInfo.icon}</span>
+                          <span className="text-xl"><categoryInfo.Icon className="h-6 w-6" aria-hidden="true" /></span>
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="font-serif font-medium text-gray-900 truncate">{habit.name}</p>
@@ -646,7 +647,7 @@ export const Habits = () => {
                       <div className="flex items-center gap-3">
                         {isCompletedToday ? (
                           <span className="flex items-center gap-2 text-green-800 font-medium text-sm">
-                            âœ… Completed Today
+                            <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Completed Today
                           </span>
                         ) : (
                           <button
@@ -755,7 +756,7 @@ export const Habits = () => {
                           : 'border-gray-200 text-gray-600 hover:border-green-200'
                       }`}
                     >
-                      {cat.icon} {cat.label}
+                      <cat.Icon className="h-4 w-4" aria-hidden="true" /> {cat.label}
                     </button>
                   ))}
                 </div>
@@ -872,7 +873,7 @@ export const Habits = () => {
                             : 'border-gray-200 hover:border-green-200 hover:bg-green-50'
                         }`}
                       >
-                        <span className="text-xl">{categoryInfo.icon}</span>
+                        <span className="text-xl"><categoryInfo.Icon className="h-6 w-6" aria-hidden="true" /></span>
                         <div className="flex-1 min-w-0">
                           <p className="font-serif font-medium text-gray-900 truncate">{habit.name}</p>
                           <p className="font-serif text-xs text-gray-500">
@@ -1078,7 +1079,7 @@ export const Habits = () => {
                                 </td>
                                 <td className="py-3">
                                   {log.completed ? (
-                                    <span className="text-green-800 font-medium text-sm">âœ… Completed</span>
+                                    <span className="text-green-800 font-medium text-sm"><CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Completed</span>
                                   ) : (
                                     <span className="text-gray-500 font-medium text-sm">Not Completed</span>
                                   )}

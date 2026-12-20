@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import poster from '../../assets/wellness-leaves.jpg'
 
-// Public, non-form pages where a calm background is appropriate.
-const BACKGROUND_ROUTES = ['/', '/about', '/explore', '/contact', '/self-care', '/library']
+// The calm background is used everywhere except focused authentication forms.
+const AUTH_ROUTES = ['/signin', '/signup', '/forgot-password', '/reset-password']
 
 /**
  * Site-wide background video for public pages.
@@ -18,8 +18,7 @@ export const BackgroundVideo = () => {
   const [allowed, setAllowed] = useState(false)
   const [loadVideo, setLoadVideo] = useState(false)
 
-  const isPublicBackground =
-    BACKGROUND_ROUTES.includes(location.pathname) || location.pathname.startsWith('/library/')
+  const isPublicBackground = !AUTH_ROUTES.includes(location.pathname)
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -49,7 +48,7 @@ export const BackgroundVideo = () => {
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
       {loadVideo ? (
         <video
-          className="h-full w-full object-cover opacity-35"
+          className="h-full w-full object-cover opacity-40"
           autoPlay
           muted
           loop
@@ -62,7 +61,7 @@ export const BackgroundVideo = () => {
       ) : (
         <img src={poster} alt="" className="h-full w-full object-cover opacity-20" />
       )}
-      <div className="absolute inset-0 bg-gradient-to-b from-background-soft/80 via-background-soft/65 to-background-soft/90" />
+      <div className="absolute inset-0 bg-gradient-to-b from-background-soft/75 via-background-soft/60 to-background-soft/85" />
     </div>
   )
 }
