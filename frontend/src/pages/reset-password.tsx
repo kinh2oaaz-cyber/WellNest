@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../services/api'
+import { AuthLayout } from '../components/auth/AuthLayout'
 
 export const ResetPassword = () => {
   const [checking, setChecking] = React.useState(true)
@@ -65,73 +66,74 @@ export const ResetPassword = () => {
   }
 
   return (
-    <main className="min-h-[100vh] bg-background-soft flex items-center justify-center px-4">
-      <div className="bg-white rounded-xl p-8 w-full max-w-md shadow-lg text-center">
-        <h2 className="font-serif text-2xl font-bold text-primary-text mb-4">Choose a new password</h2>
+    <AuthLayout
+      title="Choose a new password"
+      subtitle="Pick something you will remember - at least 6 characters."
+      footer={
+        <Link to="/signin" className="link">
+          Back to sign in
+        </Link>
+      }
+    >
+      {checking && <p className="body-text" aria-busy="true">Checking your reset link…</p>}
 
-        {checking && <p className="text-sm text-secondary-text">Checking your reset link…</p>}
+      {!checking && done && (
+        <div role="status" className="rounded-control bg-status-success-soft px-4 py-3 text-body-sm text-status-success">
+          Your password has been updated. You can now sign in with your new password.
+        </div>
+      )}
 
-        {!checking && done && (
-          <div>
-            <p className="text-sm text-green-800 mb-6" role="status">
-              Your password has been updated. You can now sign in with your new password.
-            </p>
-            <Link to="/signin" className="text-sm text-green-800 underline underline-offset-2 font-medium">
-              Go to sign in
-            </Link>
-          </div>
-        )}
+      {!checking && !done && !hasSession && (
+        <div>
+          <p role="alert" className="body-text mb-4">
+            This reset link is invalid or has expired. Please request a new one.
+          </p>
+          <Link to="/forgot-password" className="link">
+            Request a new link
+          </Link>
+        </div>
+      )}
 
-        {!checking && !done && !hasSession && (
-          <div>
-            <p className="text-sm text-secondary-text mb-6" role="alert">
-              This reset link is invalid or has expired. Please request a new one.
-            </p>
-            <Link to="/forgot-password" className="text-sm text-green-800 underline underline-offset-2 font-medium">
-              Request a new link
-            </Link>
-          </div>
-        )}
-
-        {!checking && !done && hasSession && (
-          <form className="space-y-4 text-left" onSubmit={handleSubmit}>
-            {error && <p className="text-sm text-red-700" role="alert">{error}</p>}
-            <div>
-              <label htmlFor="new-password" className="font-serif text-sm text-gray-600 mb-1 block">
-                New password
-              </label>
-              <input
-                id="new-password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                className="w-full rounded-lg border border-input-border focus:border-green-800 focus:outline-none focus:ring-2 focus:ring-green-100 px-3 py-2"
-              />
+      {!checking && !done && hasSession && (
+        <form className="space-y-4" onSubmit={handleSubmit}>
+          {error && (
+            <div role="alert" className="rounded-control bg-status-danger-soft px-3 py-2 text-body-sm text-status-danger">
+              {error}
             </div>
-            <div>
-              <label htmlFor="confirm-password" className="font-serif text-sm text-gray-600 mb-1 block">
-                Confirm new password
-              </label>
-              <input
-                id="confirm-password"
-                type="password"
-                value={confirm}
-                onChange={(e) => setConfirm(e.target.value)}
-                required
-                className="w-full rounded-lg border border-input-border focus:border-green-800 focus:outline-none focus:ring-2 focus:ring-green-100 px-3 py-2"
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full rounded-lg bg-green-800 text-white font-medium py-2 px-4 hover:bg-green-900 transition-colors disabled:opacity-50"
-            >
-              {loading ? 'Updating…' : 'Update password'}
-            </button>
-          </form>
-        )}
-      </div>
-    </main>
+          )}
+          <div>
+            <label htmlFor="new-password" className="label">
+              New password
+            </label>
+            <input
+              id="new-password"
+              type="password"
+              autoComplete="new-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className="input"
+            />
+          </div>
+          <div>
+            <label htmlFor="confirm-password" className="label">
+              Confirm new password
+            </label>
+            <input
+              id="confirm-password"
+              type="password"
+              autoComplete="new-password"
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+              required
+              className="input"
+            />
+          </div>
+          <button type="submit" disabled={loading} className="btn btn-primary w-full">
+            {loading ? 'Updating…' : 'Update password'}
+          </button>
+        </form>
+      )}
+    </AuthLayout>
   )
 }

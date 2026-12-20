@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../services/api'
+import { AuthLayout } from '../components/auth/AuthLayout'
 
 export const ForgotPassword = () => {
   const [email, setEmail] = React.useState('')
@@ -29,60 +30,48 @@ export const ForgotPassword = () => {
   }
 
   return (
-    <main className="min-h-[100vh] bg-background-soft flex items-center justify-center px-4">
-      <div className="bg-white rounded-xl p-8 w-full max-w-md shadow-lg text-center">
-        <h2 className="font-serif text-2xl font-bold text-primary-text mb-4">Reset your password</h2>
-        <p className="text-sm text-secondary-text mb-6">
-          Enter the email address for your account and we will send you a reset link.
-        </p>
+    <AuthLayout
+      title="Reset your password"
+      subtitle="Enter the email address for your account and we will send you a reset link."
+      footer={
+        <Link to="/signin" className="link">
+          Back to sign in
+        </Link>
+      }
+    >
+      {error && (
+        <div role="alert" className="mb-4 rounded-control bg-status-danger-soft px-3 py-2 text-body-sm text-status-danger">
+          {error}
+        </div>
+      )}
 
-        {error && <p className="text-sm text-red-700 mb-4" role="alert">{error}</p>}
-
-        {submitted ? (
+      {submitted ? (
+        <div role="status" className="rounded-control bg-status-success-soft px-4 py-3 text-body-sm text-status-success">
+          If an account exists for that email, a password reset link has been sent. Check your
+          inbox and spam folder.
+        </div>
+      ) : (
+        <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
-            {/* Generic message: does not reveal whether the account exists. */}
-            <p className="text-sm text-green-800 mb-6" role="status">
-              If an account exists for that email, a password reset link has been sent.
-              Check your inbox (and spam folder).
-            </p>
-            <Link to="/signin" className="text-sm text-green-800 underline underline-offset-2 font-medium">
-              Back to sign in
-            </Link>
+            <label htmlFor="reset-email" className="label">
+              Email address
+            </label>
+            <input
+              id="reset-email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              placeholder="name@wellnest.example"
+              className="input"
+            />
           </div>
-        ) : (
-          <form className="space-y-4 text-left" onSubmit={handleSubmit}>
-            <div>
-              <label htmlFor="reset-email" className="font-serif text-sm text-gray-600 mb-1 block">
-                Email address
-              </label>
-              <input
-                id="reset-email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                placeholder="name@wellnest.example"
-                className="w-full rounded-lg border border-input-border focus:border-green-800 focus:outline-none focus:ring-2 focus:ring-green-100 px-3 py-2"
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={loading || !email.trim()}
-              className="w-full rounded-lg bg-green-800 text-white font-medium py-2 px-4 hover:bg-green-900 transition-colors disabled:opacity-50"
-            >
-              {loading ? 'Sending…' : 'Send reset link'}
-            </button>
-          </form>
-        )}
-
-        {!submitted && (
-          <p className="mt-4 text-sm">
-            <Link to="/signin" className="text-green-800 underline underline-offset-2">
-              Back to sign in
-            </Link>
-          </p>
-        )}
-      </div>
-    </main>
+          <button type="submit" disabled={loading || !email.trim()} className="btn btn-primary w-full">
+            {loading ? 'Sending…' : 'Send reset link'}
+          </button>
+        </form>
+      )}
+    </AuthLayout>
   )
 }
