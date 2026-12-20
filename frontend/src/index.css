@@ -1,0 +1,51 @@
+/* src/index.css - Tailwind CSS v4 + WellNest "Green and White" design tokens */
+
+@import "tailwindcss";
+
+/* WellNest theme: Green and White */
+@theme {
+  --color-primary-green: #166534;
+  --color-secondary-green: #2F855A;
+  --color-background-soft: #F0F7F1;
+  --color-surface-white: #FFFFFF;
+  --color-soft-mint: #E6F2E9;
+  --color-soft-sage: #DCE8DE;
+  --color-primary-text: #1F2937;
+  --color-secondary-text: #475569;
+  --color-soft-border: #DCE8DE;
+  /* Control boundaries need >= 3:1 against adjacent surfaces (WCAG 2.2 AA). */
+  --color-input-border: #6B7F70;
+
+  /* Plus Jakarta Sans for headings (used via font-serif across the app),
+     Inter for body text. */
+  --font-serif: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Legacy CSS variables referenced by older page components. */
+:root {
+  --wellnest-primaryText: #1F2937;
+  --wellnest-secondaryText: #475569;
+  --wellnest-surface-white: #FFFFFF;
+  --wellnest-primaryGreen: #166534;
+  --wellnest-secondaryGreen: #14532D;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background-soft);
+    color: var(--color-primary-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+
+  /* Visible keyboard focus everywhere; component focus rings still apply. */
+  :focus-visible {
+    outline: 2px solid var(--color-primary-green);
+    outline-offset: 2px;
+  }
+}

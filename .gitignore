@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# Environment variables
+.env*.local
+.env*.local.development.local
+.env*.local.production.local
+.env*.local.test.local
+.env.development.local
+.env.production.local
+.env.test.local
+
+# Logs
+logs/
+*.log
+
+# Runtime dir
+.pids
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.venv/
+.pytest_cache/
+.env
+.build/
+
+# Agent tooling / local debug scripts
+.agents/
+skills-lock.json
+debug_cookie.py
+debug_reg.py
+quick_test.py
+# Local env files (backend/.env, frontend/.env.local)
+.env.*
+!.env.example
