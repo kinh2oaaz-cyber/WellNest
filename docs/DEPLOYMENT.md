@@ -67,21 +67,26 @@ Expected URL: `https://kinh2oaaz-cyber.github.io/WellNest/`
 
 Without a deployed API, the site loads but data features show honest error states - no mock data is used.
 
-### Repository variables for the production build
+### Production frontend configuration
 
-| Variable | Value |
-|---|---|
-| `VITE_API_ORIGIN` | `https://rqizvnitbdovchdwzytf.supabase.co/functions/v1/api` |
-| `VITE_SUPABASE_URL` | `https://rqizvnitbdovchdwzytf.supabase.co` |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | the project's publishable/anon key (public) |
+The production build reads its public configuration from the committed
+`frontend/.env.production` (Supabase URL, publishable key and the Edge Function
+origin). Only `VITE_BASE_PATH` is supplied by the workflow. No repository
+variables are required, and no secret ever belongs in this file.
+
+### Live deployment
+
+https://kinh2oaaz-cyber.github.io/WellNest/ - deployed from `main` by
+`.github/workflows/deploy-pages.yml` after CI succeeds.
 
 ### Password recovery (Supabase dashboard)
 
-In Supabase → Authentication → URL Configuration set:
-- **Site URL:** `https://kinh2oaaz-cyber.github.io/WellNest/`
-- **Redirect URLs:** `https://kinh2oaaz-cyber.github.io/WellNest/reset-password` and `http://localhost:5173/reset-password`
-
-Configure SMTP under Authentication → Emails for actual delivery. Until SMTP is configured, reset emails cannot be delivered and the UI only shows the generic confirmation message.
+- **Site URL:** `https://kinh2oaaz-cyber.github.io/WellNest/` (configured)
+- **Redirect allow-list:** includes `https://kinh2oaaz-cyber.github.io/WellNest/reset-password`, `/WellNest/**`,
+  `http://localhost:5173/reset-password` and `http://localhost:5173/**` (configured)
+- **SMTP:** configured fields exist but the SMTP host is still a placeholder, so reset emails cannot be
+  delivered yet. Replace it with a real provider (e.g. `smtp.gmail.com` + a Gmail App Password, or a
+  transactional email provider) under Authentication → Emails. Until then, email delivery is unverified.
 
 ## 6. Repository
 

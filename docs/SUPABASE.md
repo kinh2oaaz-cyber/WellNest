@@ -1,11 +1,12 @@
 # Supabase Integration
 
-Status: **connected and deployed (Milestone 12).**
+Status: **connected and deployed (Milestones 12-14).**
 - Project `rqizvnitbdovchdwzytf` ("Wellnest", eu-west-3) is reached through the IPv4 session pooler with SSL.
-- The existing Alembic history was applied (head `8044d2854d3c`), including the additive profiles/RLS migration.
-- The `api` Edge Function is deployed and serves the Supabase-native API.
+- The existing Alembic history was applied (head `8f2691063977`), including the additive profiles/RLS and grant-hardening migrations.
+- The `api` Edge Function is deployed and serves the Supabase-native API; CORS is restricted to the production frontend and local development origins.
 - Supabase Auth is enabled for email/password; the React frontend uses it.
 - RLS is enabled on all personal tables and the article table; verified with two real users (18/18 checks).
+- API-role grants on the legacy `user`/`session` tables were revoked and RLS enabled there (verified: anon access now returns 42501).
 
 The sections below remain the reference for connection methods and migration procedure.
 

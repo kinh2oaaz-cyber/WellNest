@@ -53,7 +53,29 @@ function parseRange(url: URL): RangeKey | null {
   return (RANGE_KEYS as readonly string[]).includes(raw) ? (raw as RangeKey) : null
 }
 
-Deno.serve(async (req: Request) => {
+// CORS: only the production frontend and local development origins.
+// Authentication uses bearer tokens (no cookies), so this is defence in depth.
+const ALLOWED_ORIGINS = (
+  Deno.env.get('ALLOWED_ORIGINS') ||
+  'https://kinh2oaaz-cyber.github.io,http://localhost:5173,http://127.0.0.1:5173'
+)
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/$/, ''))
+  .filter(Boolean)
+
+function applyCors(req: Request, res: Response): Response {
+  const origin = (req.headers.get('Origin') || '').replace(/\/$/, '')
+  if (origin && ALLOWED_ORIGINS.includes(origin)) {
+    res.headers.set('Access-Control-Allow-Origin', origin)
+    res.headers.append('Vary', 'Origin')
+  } else {
+    // Non-browser clients are unaffected; browsers will block disallowed origins.
+    res.headers.delete('Access-Control-Allow-Origin')
+  }
+  return res
+}
+
+async function handle(req: Request): Promise<Response> {
   const options = handleOptions(req)
   if (options) return options
 
@@ -171,4 +193,6 @@ Deno.serve(async (req: Request) => {
   }
 
   return fail(404, 'Not Found')
-})
+}
+
+Deno.serve(async (req: Request) => applyCors(req, await handle(req)))

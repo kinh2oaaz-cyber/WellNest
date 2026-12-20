@@ -39,6 +39,8 @@ With the Supabase-native architecture, authentication for the frontend uses the 
 | `VITE_SUPABASE_URL` | Supabase project URL (public) |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable/anon key (public by design; never the secret/service key) |
 
+Production values for the three frontend variables are committed in `frontend/.env.production` (public values only). Locally use `frontend/.env.local`. `VITE_BASE_PATH` is supplied by the Pages workflow (`/WellNest/`).
+
 ### Supabase Edge Function secrets (server-side only)
 
 | Name | Purpose |
@@ -49,9 +51,7 @@ With the Supabase-native architecture, authentication for the frontend uses the 
 
 ## GitHub Actions
 
-| Name | Type | Purpose |
-|---|---|---|
-| `VITE_API_ORIGIN` | Repository **variable** | Passed to the Pages build (public, not a secret) |
+No repository variables or secrets are required: the frontend build uses `frontend/.env.production`, and the backend legacy suite uses a local PostgreSQL service defined in `ci.yml`.
 
 ## Handling
 
