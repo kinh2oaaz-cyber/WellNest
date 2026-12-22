@@ -59,8 +59,8 @@ export const Header = () => {
 
   return (
     <>
-      <header className="relative z-40 border-b border-soft-border bg-background-soft/95 backdrop-blur">
-      <div className="page-container flex flex-wrap items-center justify-between gap-3 py-3">
+      <header className="relative z-40 bg-background-soft pt-3 sm:pt-4">
+      <div className="page-container mb-3 flex flex-wrap items-center justify-between gap-3 rounded-full border border-soft-border bg-surface-white/90 px-4 py-2 shadow-card backdrop-blur sm:px-5">
         <Link
           to="/"
           className="flex items-center gap-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"

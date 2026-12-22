@@ -1,5 +1,14 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, HeartPulse, Sparkles, Smile, Wind } from 'lucide-react'
+import {
+  ArrowRight,
+  BookOpen,
+  HeartPulse,
+  Leaf,
+  ShieldCheck,
+  Smile,
+  Sparkles,
+  Wind,
+} from 'lucide-react'
 import heroImage from '../assets/wellnest-hero.jpg'
 
 const FEATURES = [
@@ -29,49 +38,71 @@ const FEATURES = [
   },
 ]
 
+const HERO_NOTES = [
+  { icon: Leaf, title: 'Nature-inspired', text: 'Calm, grounded design' },
+  { icon: BookOpen, title: 'Evidence-informed', text: 'Health Library from public health sources' },
+  { icon: ShieldCheck, title: 'Private by default', text: 'Your records stay yours' },
+]
+
 export const Home = () => {
   return (
     <main className="min-h-screen">
-      {/* Hero */}
-      <section className="page-container pb-14 pt-8 sm:pt-14">
-        <div className="grid items-center gap-10 md:grid-cols-2">
-          <div className="animate-fade-up">
-            <span className="badge badge-neutral mb-4">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              A calmer way to care for yourself
+      {/* Editorial hero canvas */}
+      <section className="page-container pb-12 pt-2">
+        <div className="relative overflow-hidden rounded-[2.5rem] border border-soft-border shadow-soft">
+          <img
+            src={heroImage}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover"
+            width={1200}
+            height={800}
+            loading="eager"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-ivory/90 via-ivory/75 to-ivory/95" aria-hidden="true" />
+
+          <div className="relative px-5 py-14 text-center sm:px-10 sm:py-20">
+            <span className="badge badge-neutral mb-6">
+              <Leaf className="h-3.5 w-3.5" aria-hidden="true" />
+              A sanctuary for your mind and body
             </span>
-            <h1 className="page-title mb-4">
-              Feel better.<br />
+            <h1 className="hero-title mx-auto mb-4 max-w-3xl">
+              Feel better.
+              <br />
               <span className="italic text-primary-green">Live better.</span>
             </h1>
-            <p className="body-text mb-7 max-w-xl">
+            <p className="mx-auto mb-8 max-w-xl text-body text-secondary-text">
               WellNest brings reliable wellness information, personal tools and supportive AI
               guidance together in one calm place - so you can understand your health and build
               everyday habits at your own pace.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <Link to="/library" className="btn btn-primary">
-                Explore the Health Library <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link to="/library" className="btn btn-primary px-6 py-3">
+                Explore the Health Library
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link to="/self-care" className="btn btn-secondary">
+              <Link to="/self-care" className="btn btn-secondary bg-white/80 px-6 py-3">
                 Try a self-care moment
               </Link>
             </div>
             <p className="caption mt-6">Free educational content · No account needed to read</p>
           </div>
 
-          <div className="relative">
-            <div className="absolute -inset-4 -z-10 rounded-[3rem] bg-soft-mint/70 blur-2xl" aria-hidden="true" />
-            <div className="overflow-hidden rounded-[2rem] border border-soft-border bg-surface-white shadow-soft">
-              <img
-                src={heroImage}
-                alt="WellNest watercolor brand illustration with green leaves"
-                className="h-full w-full object-cover"
-                width={1200}
-                height={800}
-                loading="eager"
-              />
-            </div>
+          {/* Translucent feature strip */}
+          <div className="relative mx-4 mb-4 rounded-[1.5rem] border border-white/70 bg-white/75 p-5 backdrop-blur sm:mx-6 sm:mb-6">
+            <ul className="grid gap-4 sm:grid-cols-3">
+              {HERO_NOTES.map(({ icon: Icon, title, text }) => (
+                <li key={title} className="flex items-start gap-3 text-left">
+                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-soft-mint text-primary-green" aria-hidden="true">
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="text-body-sm font-semibold text-primary-text">{title}</p>
+                    <p className="text-caption text-secondary-text">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
