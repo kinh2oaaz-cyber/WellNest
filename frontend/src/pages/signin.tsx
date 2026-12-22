@@ -27,8 +27,11 @@ export const SignIn = () => {
       }
       setRedirect(true)
       setLoading(false)
+      // Return to the intended destination (internal paths only), else the dashboard.
+      const next = new URLSearchParams(window.location.search).get('next')
+      const safeNext = next && next.startsWith('/') && !next.startsWith('//') ? next.slice(1) : 'dashboard'
       // Full navigation so the protected-route guard starts from a clean state.
-      window.location.assign(`${import.meta.env.BASE_URL}dashboard`)
+      window.location.assign(`${import.meta.env.BASE_URL}${safeNext}`)
     } catch {
       setError('Network error. Please try again.')
       setLoading(false)

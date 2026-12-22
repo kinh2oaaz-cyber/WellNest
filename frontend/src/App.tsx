@@ -4,7 +4,10 @@ import { appBasePath, supabase } from './services/api'
 import { Header } from './components/layout/Header'
 import { Footer } from './components/layout/Footer'
 import { BackgroundVideo } from './components/layout/BackgroundVideo'
+import { CommandPalette, SearchContext } from './components/navigation/CommandPalette'
 import { usePageMeta } from './hooks/usePageMeta'
+import { useScrollRestoration, useSwipeBack } from './hooks/useNavBehavior'
+import { NotFound } from './pages/not-found'
 
 // Route-level code splitting keeps the initial bundle small.
 const Home = React.lazy(() => import('./pages/home').then((m) => ({ default: m.Home })))
@@ -52,6 +55,9 @@ const AppContent = () => {
   const navigate = useNavigate()
   const location = useLocation()
   usePageMeta()
+  useScrollRestoration()
+  useSwipeBack()
+  const [searchOpen, setSearchOpen] = React.useState(false)
   const [authChecked, setAuthChecked] = React.useState(false)
   const [authError, setAuthError] = React.useState<string | null>(null)
   const [authRetry, setAuthRetry] = React.useState(0)
@@ -80,7 +86,10 @@ const AppContent = () => {
           setAuthError('We could not confirm your session right now. Please try again.')
           return
         }
-        if (!data.session) navigate('/signin', { replace: true })
+        if (!data.session) {
+          // Remember the intended destination so sign-in can return there.
+          navigate(`/signin?next=${encodeURIComponent(currentPath)}`, { replace: true })
+        }
       })
       .catch(() => {
         if (cancelled) return
@@ -105,12 +114,26 @@ const AppContent = () => {
 
   const isPublicPage = isPublicPath(location.pathname)
 
+  // Global search shortcut.
+  React.useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setSearchOpen((open) => !open)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
   return (
+    <SearchContext.Provider value={() => setSearchOpen(true)}>
     <div className="flex min-h-screen flex-col bg-background-soft">
       <BackgroundVideo />
       <Header />
 
-      <div className="flex-1 py-6 sm:py-8">
+      {/* Bottom padding leaves room for the mobile tab bar. */}
+      <div className="flex-1 pb-20 pt-6 sm:pt-8 lg:pb-8">
         {!isPublicPage && !authChecked ? (
           <div className="page-container py-12 text-body text-secondary-text" aria-busy="true">
             Checking your session…
@@ -144,13 +167,16 @@ const AppContent = () => {
               <Route path="/habits" element={<Habits />} />
               <Route path="/ai" element={<AIAssistant />} />
               <Route path="/analytics" element={<Analytics />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         )}
       </div>
 
       <Footer />
+      <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
+    </SearchContext.Provider>
   )
 }
 
