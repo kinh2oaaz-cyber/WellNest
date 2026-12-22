@@ -142,6 +142,6 @@ See [docs/SECURITY.md](docs/SECURITY.md) and [docs/AI_SAFETY.md](docs/AI_SAFETY.
 
 This project was developed with AI coding assistance (OpenCode, an AI coding agent, alongside the project owner) for implementation, testing and documentation. All AI-assisted output was reviewed and verified by the project owner, who remains responsible for the final product.
 
-## Hackathon
+## About this project
 
-Developed for the STEM2Connect AI Hackathon 2026 - Primary Track: Healthcare.
+WellNest is an educational wellness platform focused on accessible, preventive self-care. It combines a source-attributed Health Library, personal mood and habit tracking, guided self-care activities and a safety-guarded AI assistant - with the goal of making everyday wellness information understandable and useful for everyone.

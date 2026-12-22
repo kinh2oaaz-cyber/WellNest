@@ -84,7 +84,7 @@ export const Footer = () => {
         <div className="mt-6 flex flex-col items-start justify-between gap-2 text-caption text-white/60 sm:flex-row sm:items-center">
           <p className="flex items-center gap-1.5">
             <HeartPulse className="h-4 w-4 text-soft-sage" aria-hidden="true" />
-            © {new Date().getFullYear()} WellNest. Built for the STEM2Connect AI Hackathon 2026.
+            © {new Date().getFullYear()} WellNest. Feel better. Live better.
           </p>
           <p>Educational content only · Not medical advice</p>
         </div>

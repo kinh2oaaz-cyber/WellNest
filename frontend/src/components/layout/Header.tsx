@@ -1,21 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import {
-  ChevronDown,
-  Home,
-  Leaf,
-  LogOut,
-  Menu,
-  Search,
-  X,
-  BookOpen,
-  Wind,
-} from 'lucide-react'
+import { ChevronDown, Leaf, LogOut, Menu, Search, X } from 'lucide-react'
 import { supabase } from '../../services/api'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { useHaptics, useLongPress, useScrollDirection } from '../../hooks/useNavBehavior'
 import { useOpenSearch } from '../navigation/CommandPalette'
-import { DISCOVER_NAV, PRIMARY_NAV, WELLNESS_NAV, type NavItem } from '../../navigation/navModel'
+import {
+  APP_NAV,
+  isAppPath,
+  PUBLIC_NAV,
+  WELLNESS_NAV,
+  type NavItem,
+} from '../../navigation/navModel'
 import logo from '../../assets/wellnest-logo.png'
 
 const AUTH_PAGES = ['/signin', '/signup', '/forgot-password', '/reset-password']
@@ -31,7 +27,9 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
 const menuItemClass = ({ isActive }: { isActive: boolean }) =>
   [
     'flex items-center gap-2 rounded-control px-3 py-2 text-body-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-green',
-    isActive ? 'bg-soft-mint font-semibold text-primary-green' : 'text-secondary-text hover:bg-background-soft hover:text-primary-text',
+    isActive
+      ? 'bg-soft-mint font-semibold text-primary-green'
+      : 'text-secondary-text hover:bg-background-soft hover:text-primary-text',
   ].join(' ')
 
 export const Header = () => {
@@ -40,6 +38,7 @@ export const Header = () => {
   const openSearch = useOpenSearch()
   const haptic = useHaptics()
   const isShrunk = useScrollDirection()
+  const isApp = isAppPath(location.pathname)
 
   const [email, setEmail] = useState<string | null>(null)
   const [wellnessOpen, setWellnessOpen] = useState(false)
@@ -61,7 +60,7 @@ export const Header = () => {
     return () => data.subscription.unsubscribe()
   }, [])
 
-  // Meaningful badge: the user's active wellness goals (real count).
+  // Meaningful badge: active wellness goals (real count).
   useEffect(() => {
     if (!email) {
       setGoalCount(0)
@@ -83,7 +82,6 @@ export const Header = () => {
     }
   }, [email, location.pathname])
 
-  // Close menus on navigation and on outside click / Escape.
   useEffect(() => {
     setWellnessOpen(false)
     setAccountOpen(false)
@@ -113,7 +111,6 @@ export const Header = () => {
 
   const onNavClick = (to: string) => {
     haptic()
-    // Tap-to-top: re-selecting the current destination returns to the top.
     if (location.pathname === to) window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -122,24 +119,17 @@ export const Header = () => {
     navigate('/signin', { replace: true })
   }
 
-  const initials = (email || '')
-    .split('@')[0]
-    .slice(0, 2)
-    .toUpperCase()
-
-  const primary = PRIMARY_NAV.filter((item) => !item.requiresAuth || signedIn)
-
-  const renderDesktopLink = (item: NavItem) => (
-    <NavLink key={item.to} to={item.to} end={item.to === '/'} className={navLinkClass} onClick={() => onNavClick(item.to)}>
-      <item.icon className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5" aria-hidden="true" />
-      {item.label}
-    </NavLink>
-  )
+  const initials = (email || '').split('@')[0].slice(0, 2).toUpperCase()
+  const desktopItems: NavItem[] = isApp ? APP_NAV : PUBLIC_NAV
 
   const menuTabLongPress = useLongPress(() => {
     haptic(15)
     openSearch()
   })
+
+  const mobileTabs = isApp
+    ? APP_NAV.slice(0, 4)
+    : PUBLIC_NAV.filter((item) => ['/', '/library', '/self-care'].includes(item.to))
 
   return (
     <>
@@ -154,12 +144,10 @@ export const Header = () => {
           }`}
         >
           <Link
-            to="/"
-            onClick={() => onNavClick('/')}
-            className={`flex items-center gap-2 rounded transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-green ${
-              isShrunk ? 'py-1' : 'py-0'
-            }`}
-            aria-label="WellNest home"
+            to={isApp ? '/dashboard' : '/'}
+            onClick={() => onNavClick(isApp ? '/dashboard' : '/')}
+            className="flex items-center gap-2 rounded py-0 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
+            aria-label={isApp ? 'WellNest dashboard' : 'WellNest home'}
           >
             <img
               src={logo}
@@ -168,46 +156,61 @@ export const Header = () => {
               width={640}
               height={322}
             />
+            {isApp && (
+              <span className="hidden rounded-full bg-soft-mint px-2 py-0.5 text-caption font-medium text-primary-green sm:inline">
+                App
+              </span>
+            )}
           </Link>
 
-          {/* Desktop primary navigation */}
-          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
-            {primary.map(renderDesktopLink)}
-
-            <div className="relative" data-nav-menu>
-              <button
-                type="button"
-                onClick={() => {
-                  haptic()
-                  setWellnessOpen((open) => !open)
-                }}
-                aria-expanded={wellnessOpen}
-                aria-haspopup="true"
-                className="group inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-body-sm font-medium text-secondary-text transition-colors hover:bg-white/70 hover:text-primary-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
+          {/* Desktop navigation: public site or authenticated app */}
+          <nav aria-label={isApp ? 'Application' : 'Primary'} className="hidden items-center gap-1 lg:flex">
+            {desktopItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={navLinkClass}
+                onClick={() => onNavClick(item.to)}
               >
-                <Leaf className="h-4 w-4 transition-transform duration-200 group-hover:-rotate-6" aria-hidden="true" />
-                Wellness
-                {goalCount > 0 && (
-                  <span className="badge badge-success !px-1.5 !py-0.5" aria-label={`${goalCount} active goals`}>
-                    {goalCount}
-                  </span>
-                )}
-                <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${wellnessOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-              </button>
-              {wellnessOpen && (
-                <div
-                  role="menu"
-                  aria-label="Wellness tools"
-                  className="absolute right-0 mt-2 w-56 rounded-card border border-soft-border bg-surface-white p-2 shadow-soft animate-fade-in"
+                <item.icon className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5" aria-hidden="true" />
+                {item.label}
+              </NavLink>
+            ))}
+
+            {/* Public pages: signed-in visitors get a grouped shortcut to their tools. */}
+            {!isApp && signedIn && (
+              <div className="relative" data-nav-menu>
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptic()
+                    setWellnessOpen((open) => !open)
+                  }}
+                  aria-expanded={wellnessOpen}
+                  aria-haspopup="true"
+                  className="group inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-body-sm font-medium text-secondary-text transition-colors hover:bg-white/70 hover:text-primary-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
                 >
-                  {WELLNESS_NAV.map((item) => (
-                    <NavLink key={item.to} to={item.to} role="menuitem" className={menuItemClass} onClick={() => onNavClick(item.to)}>
-                      <item.icon className="h-4 w-4" aria-hidden="true" /> {item.label}
-                    </NavLink>
-                  ))}
-                </div>
-              )}
-            </div>
+                  <Leaf className="h-4 w-4 transition-transform duration-200 group-hover:-rotate-6" aria-hidden="true" />
+                  Wellness
+                  {goalCount > 0 && (
+                    <span className="badge badge-success !px-1.5 !py-0.5" aria-label={`${goalCount} active goals`}>
+                      {goalCount}
+                    </span>
+                  )}
+                  <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${wellnessOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
+                {wellnessOpen && (
+                  <div role="menu" aria-label="Wellness tools" className="absolute right-0 mt-2 w-56 rounded-card border border-soft-border bg-surface-white p-2 shadow-soft animate-fade-in">
+                    {WELLNESS_NAV.map((item) => (
+                      <NavLink key={item.to} to={item.to} role="menuitem" className={menuItemClass} onClick={() => onNavClick(item.to)}>
+                        <item.icon className="h-4 w-4" aria-hidden="true" /> {item.label}
+                      </NavLink>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </nav>
 
           <div className="flex items-center gap-1.5">
@@ -291,7 +294,7 @@ export const Header = () => {
             {signedIn && (
               <nav aria-label="Your wellness" className="mb-4">
                 <p className="mb-2 px-3 text-caption font-semibold uppercase tracking-wide text-secondary-text">Your wellness</p>
-                {[...PRIMARY_NAV, ...WELLNESS_NAV].filter((i) => i.requiresAuth).map((item) => (
+                {APP_NAV.map((item) => (
                   <NavLink key={item.to} to={item.to} className={menuItemClass}>
                     <item.icon className="h-4 w-4" aria-hidden="true" /> {item.label}
                   </NavLink>
@@ -301,7 +304,7 @@ export const Header = () => {
 
             <nav aria-label="Discover" className="mb-4">
               <p className="mb-2 px-3 text-caption font-semibold uppercase tracking-wide text-secondary-text">Discover</p>
-              {[...PRIMARY_NAV.filter((i) => !i.requiresAuth), ...DISCOVER_NAV].map((item) => (
+              {[...PUBLIC_NAV, { to: '/contact', label: 'Contact', icon: PUBLIC_NAV[0].icon }].map((item) => (
                 <NavLink key={item.to} to={item.to} end={item.to === '/'} className={menuItemClass}>
                   <item.icon className="h-4 w-4" aria-hidden="true" /> {item.label}
                 </NavLink>
@@ -334,11 +337,7 @@ export const Header = () => {
           className="fixed inset-x-0 bottom-0 z-40 border-t border-soft-border bg-surface-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
         >
           <ul className="mx-auto flex max-w-md items-stretch justify-between px-2">
-            {[
-              { to: '/', label: 'Home', icon: Home },
-              { to: '/library', label: 'Library', icon: BookOpen },
-              { to: '/self-care', label: 'Self-Care', icon: Wind },
-            ].map((item) => (
+            {mobileTabs.map((item) => (
               <li key={item.to} className="flex-1">
                 <NavLink
                   to={item.to}
