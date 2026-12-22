@@ -418,6 +418,190 @@
 }
 
 /* ------------------------------------------------------------------ */
+/* Homepage hero effects (scoped wn-* classes)                         */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* #4 - responsive flex hero with svh sizing */
+  .wn-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    width: 100%;
+    min-height: min(680px, 82svh);
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    box-sizing: border-box;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-soft-border);
+    background-color: var(--color-background-soft);
+  }
+
+  /* #10 - botanical gradient atmosphere (light-first, text stays readable) */
+  .wn-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 80% at 85% 20%, rgba(145, 169, 139, 0.28), transparent 70%),
+      linear-gradient(
+        90deg,
+        rgba(246, 244, 233, 0.97) 0%,
+        rgba(246, 244, 233, 0.82) 48%,
+        rgba(229, 237, 226, 0.35) 100%
+      );
+  }
+
+  .wn-hero > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .wn-hero-content {
+    flex: 1;
+    max-width: 600px;
+    min-width: 0;
+  }
+
+  /* #1 - dual picture composition */
+  .wn-hero-images {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .wn-hero-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-card);
+    background: var(--color-surface-white);
+  }
+
+  /* #8 - restrained motion on the main image only */
+  .wn-hero-image-main {
+    min-height: 380px;
+    animation: wn-hero-float 9s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .wn-hero-image-secondary {
+    min-height: 280px;
+  }
+
+  @keyframes wn-hero-float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.015); }
+  }
+
+  /* #2 - one gentle wave transition */
+  .wn-wave-divider {
+    color: var(--color-soft-mint);
+    width: 100%;
+    line-height: 0;
+    overflow: hidden;
+  }
+
+  .wn-wave-divider svg {
+    display: block;
+    width: 100%;
+    height: 64px;
+  }
+
+  /* #20 - one immersive full-bleed section */
+  .wn-full-bleed {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+  }
+
+  .wn-full-bleed-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+
+  .wn-full-bleed::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(12, 48, 34, 0.8), rgba(12, 48, 34, 0.25));
+  }
+
+  .wn-full-bleed-content {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    color: #fff;
+  }
+
+  /* #30 - scroll reveal for sections */
+  .wn-scroll-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 650ms ease,
+      transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .wn-scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    .wn-hero {
+      min-height: auto;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 2rem 1.25rem;
+    }
+
+    .wn-hero-images {
+      grid-template-columns: 1fr 0.75fr;
+    }
+
+    .wn-hero-image-main {
+      min-height: 240px;
+    }
+
+    .wn-hero-image-secondary {
+      min-height: 180px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wn-hero-image-main {
+      animation: none;
+    }
+
+    .wn-scroll-reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* Small motion primitives (respect reduced motion via base rule)       */
 /* ------------------------------------------------------------------ */
 @layer utilities {
