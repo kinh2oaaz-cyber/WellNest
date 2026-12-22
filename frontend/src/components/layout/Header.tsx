@@ -24,7 +24,9 @@ const APP_LINKS = [
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   [
     'rounded-full px-3 py-2 text-body-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-green',
-    isActive ? 'bg-soft-mint text-primary-green' : 'text-secondary-text hover:bg-soft-mint/60 hover:text-primary-text',
+    isActive
+      ? 'bg-soft-mint font-semibold text-primary-green'
+      : 'text-secondary-text hover:bg-white/70 hover:text-primary-green',
   ].join(' ')
 
 export const Header = () => {
@@ -57,7 +59,7 @@ export const Header = () => {
 
   return (
     <>
-      <header className="relative z-40 border-b border-soft-border bg-surface-white/95 backdrop-blur">
+      <header className="relative z-40 border-b border-soft-border bg-background-soft/95 backdrop-blur">
       <div className="page-container flex flex-wrap items-center justify-between gap-3 py-3">
         <Link
           to="/"

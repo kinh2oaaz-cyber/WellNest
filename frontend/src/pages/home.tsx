@@ -42,7 +42,7 @@ export const Home = () => {
             </span>
             <h1 className="page-title mb-4">
               Feel better.<br />
-              Live better.
+              <span className="italic text-primary-green">Live better.</span>
             </h1>
             <p className="body-text mb-7 max-w-xl">
               WellNest brings reliable wellness information, personal tools and supportive AI
@@ -60,15 +60,18 @@ export const Home = () => {
             <p className="caption mt-6">Free educational content · No account needed to read</p>
           </div>
 
-          <div className="overflow-hidden rounded-card border border-soft-border bg-surface-white shadow-soft">
-            <img
-              src={heroImage}
-              alt="WellNest watercolor brand illustration with green leaves"
-              className="h-full w-full object-cover"
-              width={1200}
-              height={800}
-              loading="eager"
-            />
+          <div className="relative">
+            <div className="absolute -inset-4 -z-10 rounded-[3rem] bg-soft-mint/70 blur-2xl" aria-hidden="true" />
+            <div className="overflow-hidden rounded-[2rem] border border-soft-border bg-surface-white shadow-soft">
+              <img
+                src={heroImage}
+                alt="WellNest watercolor brand illustration with green leaves"
+                className="h-full w-full object-cover"
+                width={1200}
+                height={800}
+                loading="eager"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -85,7 +88,7 @@ export const Home = () => {
               to={to}
               className="card group card-pad flex flex-col transition-shadow duration-200 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-green focus-visible:ring-offset-2"
             >
-              <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-control bg-soft-mint text-primary-green" aria-hidden="true">
+              <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-soft-mint text-primary-green" aria-hidden="true">
                 <Icon className="h-5 w-5" />
               </span>
               <h3 className="mb-1 text-body font-semibold text-primary-text">{title}</h3>
@@ -102,7 +105,7 @@ export const Home = () => {
       <section className="page-container pb-16" aria-labelledby="home-ai">
         <div className="relative overflow-hidden rounded-card bg-primary-green p-7 text-white sm:p-10">
           <div className="relative max-w-2xl">
-            <h2 id="home-ai" className="mb-3 text-title font-bold">
+            <h2 id="home-ai" className="mb-3 text-title font-bold text-white">
               Have a wellness question?
             </h2>
             <p className="mb-6 text-body text-white/90">
