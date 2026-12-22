@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -9,7 +10,7 @@ import {
   Sparkles,
   Wind,
 } from 'lucide-react'
-import heroImage from '../assets/wellnest-hero.jpg'
+import leaves from '../assets/wellness-leaves.jpg'
 
 const FEATURES = [
   {
@@ -45,21 +46,46 @@ const HERO_NOTES = [
 ]
 
 export const Home = () => {
+  // Respect reduced motion: the poster image is used instead of the video.
+  const [showVideo, setShowVideo] = useState(false)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Small screens keep the lightweight poster instead of the video.
+    if (window.matchMedia('(max-width: 767px)').matches) return
+    const timer = window.setTimeout(() => setShowVideo(true), 400)
+    return () => window.clearTimeout(timer)
+  }, [])
+
   return (
     <main className="min-h-screen">
-      {/* Editorial hero canvas */}
+      {/* Editorial hero canvas inside a forest frame (reference design) */}
       <section className="page-container pb-12 pt-2">
-        <div className="relative overflow-hidden rounded-[2.5rem] border border-soft-border shadow-soft">
-          <img
-            src={heroImage}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover"
-            width={1200}
-            height={800}
-            loading="eager"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-ivory/90 via-ivory/75 to-ivory/95" aria-hidden="true" />
+        <div className="rounded-[2.75rem] bg-primary-green p-2 shadow-soft sm:p-3">
+        <div className="relative overflow-hidden rounded-[2.25rem]">
+          {showVideo ? (
+            <video
+              className="absolute inset-0 h-full w-full object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="none"
+              poster={leaves}
+              aria-hidden="true"
+            >
+              <source src={`${import.meta.env.BASE_URL}media/wellnest-background.mp4`} type="video/mp4" />
+            </video>
+          ) : (
+            <img
+              src={leaves}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover"
+              loading="eager"
+            />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-b from-ivory/85 via-ivory/70 to-ivory/95" aria-hidden="true" />
 
           <div className="relative px-5 py-14 text-center sm:px-10 sm:py-20">
             <span className="badge badge-neutral mb-6">
@@ -104,6 +130,7 @@ export const Home = () => {
               ))}
             </ul>
           </div>
+        </div>
         </div>
       </section>
 

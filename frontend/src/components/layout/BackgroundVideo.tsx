@@ -18,7 +18,8 @@ export const BackgroundVideo = () => {
   const [allowed, setAllowed] = useState(false)
   const [loadVideo, setLoadVideo] = useState(false)
 
-  const isPublicBackground = !AUTH_ROUTES.includes(location.pathname)
+  // The home page embeds the video inside its hero, so skip the fixed layer there.
+  const isPublicBackground = !AUTH_ROUTES.includes(location.pathname) && location.pathname !== '/'
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
