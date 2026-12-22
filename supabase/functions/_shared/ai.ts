@@ -18,6 +18,9 @@ const numEnv = (name: string, fallback: number) => {
 
 const AI_MODEL = Deno.env.get('AI_MODEL') || 'openai/gpt-oss-120b'
 const AI_API_BASE_URL = Deno.env.get('AI_API_BASE_URL') || 'https://api.groq.com/openai/v1'
+// "groq" (default) or "dxgpt" (educational medical Q&A provider).
+const AI_PROVIDER = (Deno.env.get('AI_PROVIDER') || 'groq').toLowerCase()
+const DXGPT_API_BASE_URL = Deno.env.get('DXGPT_API_BASE_URL') || 'https://dxgpt-apim.azure-api.net/api'
 const AI_TIMEOUT_SECONDS = numEnv('AI_TIMEOUT_SECONDS', 30)
 const AI_MAX_INPUT_CHARS = numEnv('AI_MAX_INPUT_CHARS', 2000)
 const AI_MAX_HISTORY_MESSAGES = numEnv('AI_MAX_HISTORY_MESSAGES', 20)
@@ -64,6 +67,55 @@ async function callGroq(messages: ChatTurn[] | { role: string; content: string }
     return content.trim()
   } catch {
     throw new ProviderError()
+  }
+}
+
+/**
+ * Educational medical Q&A through the DxGPT `/ask` endpoint.
+ *
+ * Only `/ask` is used. The diagnostic `/diagnose` endpoint is intentionally
+ * NOT integrated: WellNest never diagnoses or predicts disease.
+ */
+async function callDxGpt(question: string): Promise<string> {
+  const key = Deno.env.get('DXGPT_API_KEY')
+  if (!key) throw new ProviderUnavailable()
+
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), AI_TIMEOUT_SECONDS * 1000)
+  try {
+    const response = await fetch(`${DXGPT_API_BASE_URL.replace(/\/$/, '')}/ask`, {
+      method: 'POST',
+      headers: {
+        'Ocp-Apim-Subscription-Key': key,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        description: question,
+        myuuid: crypto.randomUUID(),
+        lang: 'en',
+        timezone: 'UTC',
+        countryCode: 'US',
+        response_mode: 'direct',
+      }),
+      signal: controller.signal,
+    })
+
+    if (response.status === 429 || response.status >= 500) throw new ProviderUnavailable()
+    if (!response.ok) throw new ProviderError()
+
+    const data = await response.json()
+    const answer = typeof data?.medicalAnswer === 'string' ? data.medicalAnswer.trim() : ''
+    if (!answer) throw new ProviderError()
+    // Remove dangling citation markers (the provider does not expose sources).
+    return answer
+      .replace(/\[\d+\]/g, '')
+      .replace(/[ \t]{2,}/g, ' ')
+      .trim()
+  } catch (error) {
+    if (error instanceof ProviderUnavailable || error instanceof ProviderError) throw error
+    throw new ProviderUnavailable()
+  } finally {
+    clearTimeout(timer)
   }
 }
 
@@ -159,7 +211,12 @@ export async function chat(auth: AuthContext, body: Record<string, unknown>): Pr
     let articles: LibraryArticle[] = []
     try {
       articles = retrieveArticles(await loadPublishedArticles(), message)
-      replyText = await callGroq(buildMessages(history, articles))
+      if (AI_PROVIDER === 'dxgpt') {
+        const answer = await callDxGpt(message)
+        replyText = `${answer}\n\nThis is general educational information, not a diagnosis. For personal concerns, consult a qualified healthcare professional.`
+      } else {
+        replyText = await callGroq(buildMessages(history, articles))
+      }
       references = articleReferences(articles)
     } catch (error) {
       if (error instanceof ProviderUnavailable) {

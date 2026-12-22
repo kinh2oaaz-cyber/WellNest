@@ -18,6 +18,9 @@ With the Supabase-native architecture, authentication for the frontend uses the 
 | `ALLOWED_ORIGINS` | Comma-separated CORS origins of the frontend |
 | `APP_ENV` | `development` or `production` |
 | `AUTH_RATE_LIMIT_PER_MINUTE` | Login/registration attempts per IP + email per minute |
+| `AI_PROVIDER` | `groq` (default) or `dxgpt` |
+| `DXGPT_API_KEY` | DxGPT (Azure APIM) subscription key, server-side only |
+| `DXGPT_API_BASE_URL` | DxGPT API base URL |
 | `GROQ_API_KEY` | Groq API key (server-side only) |
 | `AI_MODEL` | Groq model ID |
 | `AI_API_BASE_URL` | Groq API base URL |

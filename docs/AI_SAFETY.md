@@ -4,6 +4,8 @@ This document describes how WellNest AI behaves and what safeguards are actually
 
 ## Deployment note (Milestone 12)
 
+**Provider note:** the Edge Function can use Groq (default) or the DxGPT educational API via `AI_PROVIDER`. Only DxGPT's `/ask` (general medical education) endpoint is integrated - its `/diagnose` (differential diagnosis) endpoint is deliberately not used, because WellNest never diagnoses or predicts disease. DxGPT answers are always followed by WellNest's own "not a diagnosis - consult a professional" disclaimer, and the deterministic emergency/crisis checks run before either provider.
+
 WellNest AI now also runs through the Supabase Edge Function `api` (`supabase/functions/_shared/safety.ts`). The deterministic safety rules, emergency/crisis templates and the system prompt are a strict port of the FastAPI implementation (`backend/app/services/ai_safety.py`), so both stacks behave identically. The Groq key is a Supabase Edge Function secret, never exposed to the browser. A live check against the deployed function verified emergency and crisis handling without calling the model, and real educational replies with real Health Library references.
 
 ## 1. Purpose and role
