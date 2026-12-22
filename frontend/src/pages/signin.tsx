@@ -1,5 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { Button } from '@astryxdesign/core/Button'
+import { TextInput } from '@astryxdesign/core/TextInput'
 import { supabase } from '../services/api'
 import { AuthLayout } from '../components/auth/AuthLayout'
 import { OAuthButtons } from '../components/auth/OAuthButtons'
@@ -55,42 +57,40 @@ export const SignIn = () => {
       <OAuthButtons onError={setError} />
 
       <form className="space-y-4" onSubmit={handleLogin}>
-        <div>
-          <label htmlFor="signin-email" className="label">Email address</label>
-          <input
-            id="signin-email"
-            className="input"
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="name@wellnest.example"
-            required
-          />
-        </div>
+        <TextInput
+          label="Email address"
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={setEmail}
+          placeholder="name@wellnest.example"
+          isRequired
+        />
 
-        <div>
-          <div className="flex items-center justify-between">
-            <label htmlFor="signin-password" className="label">Password</label>
-            <Link to="/forgot-password" className="mb-1.5 text-caption font-medium text-primary-green hover:underline">
-              Forgot password?
-            </Link>
-          </div>
-          <input
-            id="signin-password"
-            className="input"
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Your password"
-            required
-          />
-        </div>
+        <TextInput
+          label="Password"
+          type="password"
+          autoComplete="current-password"
+          value={password}
+          onChange={setPassword}
+          placeholder="Your password"
+          description="Forgot password? Use the link below."
+          isRequired
+        />
 
-        <button className="btn btn-primary w-full" type="submit" disabled={loading}>
-          {loading ? 'Signing in…' : 'Sign In'}
-        </button>
+        <p className="-mt-2 text-right">
+          <Link to="/forgot-password" className="text-caption font-medium text-primary-green hover:underline">
+            Forgot password?
+          </Link>
+        </p>
+
+        <Button
+          label={loading ? 'Signing in…' : 'Sign In'}
+          type="submit"
+          variant="primary"
+          width="100%"
+          isLoading={loading}
+        />
       </form>
 
       {redirect && (

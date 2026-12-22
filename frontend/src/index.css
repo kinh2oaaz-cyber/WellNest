@@ -1,6 +1,16 @@
-/* src/index.css - Tailwind CSS v4 + WellNest "Green and White" design system */
+/* src/index.css - Tailwind CSS v4 + Astryx + WellNest "Green and White" design system */
+
+/* Declare the cascade order BEFORE any import (Astryx + Tailwind v4 requirement). */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
 
 @import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+
+/* WellNest is a light-only identity: do not follow the OS dark setting. */
+:where(html:not([data-theme])) {
+  color-scheme: light;
+}
 
 /* ------------------------------------------------------------------ */
 /* Design tokens                                                       */
