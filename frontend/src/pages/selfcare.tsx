@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFocusTrap } from '../hooks/useFocusTrap'
+import { BotanicalImage } from '../components/common/BotanicalImage'
 import wellnessLeaves from '../assets/wellness-leaves.jpg'
 import {
   Wind,
@@ -316,13 +317,15 @@ export const SelfCare = () => {
   return (
     <main className="bg-background-soft min-h-screen">
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12">
-        {/* Decorative banner */}
-        <img
+        {/* Decorative banner with a botanical gradient overlay */}
+        <BotanicalImage
           src={wellnessLeaves}
           alt=""
-          aria-hidden="true"
-          className="w-full h-20 md:h-28 object-cover rounded-2xl mb-8"
-          loading="lazy"
+          variant="gradient"
+          reveal
+          className="mb-8 h-24 w-full md:h-32"
+          imgClassName="h-full"
+          overlay={<p className="text-body-sm font-medium text-white">A calmer moment, at your pace.</p>}
         />
         {/* Header */}
         <div className="mb-10">

@@ -1,5 +1,7 @@
 import { Globe2, HeartPulse, ShieldCheck } from 'lucide-react'
 import logo from '../assets/wellnest-logo.png'
+import heroImage from '../assets/wellnest-hero.jpg'
+import { BotanicalImage } from '../components/common/BotanicalImage'
 
 const PRINCIPLES = [
   {
@@ -52,9 +54,35 @@ export const About = () => {
           </div>
 
           <div className="card flex items-center justify-center bg-soft-mint/50 p-8">
-            <img src={logo} alt="WellNest" className="w-full max-w-[16rem]" width={640} height={322} />
+            <BotanicalImage
+              src={logo}
+              alt="WellNest"
+              variant="zoom"
+              width={640}
+              height={322}
+              loading="eager"
+              className="w-full max-w-[16rem] bg-transparent"
+              imgClassName="w-full"
+            />
           </div>
         </div>
+
+        {/* Editorial imagery with a gentle scroll reveal and hover depth */}
+        <section className="mb-10" aria-labelledby="about-editorial">
+          <h2 id="about-editorial" className="section-title mb-4">
+            A calmer way to learn
+          </h2>
+          <BotanicalImage
+            src={heroImage}
+            alt="WellNest watercolor brand illustration with green botanical leaves"
+            variant="blur"
+            reveal
+            width={1200}
+            height={800}
+            className="max-h-72"
+            imgClassName="max-h-72"
+          />
+        </section>
 
         <section aria-labelledby="principles-heading" className="mb-6">
           <h2 id="principles-heading" className="section-title mb-4">What guides us</h2>

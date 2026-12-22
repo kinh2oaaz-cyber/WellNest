@@ -268,6 +268,153 @@
   .prose-wellness ol {
     @apply list-decimal;
   }
+
+  /* ---------------------------------------------------------------- */
+  /* Botanical image effects (80% calm, 20% interaction)              */
+  /* ---------------------------------------------------------------- */
+
+  /* 1. Subtle hover blur */
+  .wellness-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    isolation: isolate;
+  }
+
+  .wellness-image-wrapper img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 700ms ease;
+  }
+
+  .wellness-image-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, rgba(24, 63, 50, 0.04), rgba(24, 63, 50, 0.22));
+    opacity: 0;
+    transition: opacity 500ms ease;
+    pointer-events: none;
+  }
+
+  .wellness-image-wrapper:hover img {
+    transform: scale(1.035);
+    filter: blur(0.5px) brightness(0.96);
+  }
+
+  .wellness-image-wrapper:hover::after {
+    opacity: 1;
+  }
+
+  /* 2. No-JS hover zoom */
+  .image-zoom-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: var(--color-soft-mint);
+  }
+
+  .image-zoom-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 800ms cubic-bezier(0.2, 0.65, 0.25, 1);
+  }
+
+  .image-zoom-card:hover img {
+    transform: scale(1.07);
+  }
+
+  /* 3. Botanical gradient hover overlay */
+  .botanical-gradient-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    isolation: isolate;
+  }
+
+  .botanical-gradient-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms ease;
+  }
+
+  .botanical-gradient-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(24, 63, 50, 0) 35%, rgba(24, 63, 50, 0.68) 100%);
+    opacity: 0.55;
+    transition: opacity 500ms ease;
+    pointer-events: none;
+  }
+
+  .botanical-gradient-card:hover img {
+    transform: scale(1.04);
+  }
+
+  .botanical-gradient-card:hover::after {
+    opacity: 0.9;
+  }
+
+  .botanical-gradient-card .card-content {
+    position: absolute;
+    z-index: 1;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    color: #fff;
+  }
+
+  /* 4. Scroll-based reveal */
+  .scroll-image-reveal {
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    transition:
+      opacity 800ms ease,
+      transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .scroll-image-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Reduced motion: no transforms or fades for the image effects. */
+@media (prefers-reduced-motion: reduce) {
+  .wellness-image-wrapper img,
+  .wellness-image-wrapper::after,
+  .image-zoom-card img,
+  .botanical-gradient-card img,
+  .botanical-gradient-card::after {
+    transition: none;
+  }
+
+  .wellness-image-wrapper:hover img {
+    transform: none;
+    filter: none;
+  }
+
+  .image-zoom-card:hover img,
+  .botanical-gradient-card:hover img {
+    transform: none;
+  }
+
+  .scroll-image-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* ------------------------------------------------------------------ */
