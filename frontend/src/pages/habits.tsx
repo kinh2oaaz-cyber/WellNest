@@ -378,16 +378,16 @@ export const Habits = () => {
       <div className="max-w-7xl mx-auto mb-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="font-serif text-3xl font-bold text-gray-900 mb-2">
+            <h1 className="font-serif text-3xl font-bold text-primary-text mb-2">
               Healthy Habits
             </h1>
-            <p className="font-serif text-gray-600">
+            <p className="font-serif text-secondary-text">
               Build and track your personal wellness routines
             </p>
           </div>
           {user && (
             <div className="text-right md:text-left">
-              <p className="font-serif text-lg text-gray-900 font-medium">
+              <p className="font-serif text-lg text-primary-text font-medium">
                 Welcome, {user}
               </p>
             </div>
@@ -402,8 +402,8 @@ export const Habits = () => {
             onClick={() => { setActiveTab('overview'); setEditingHabitId(null); setTrackingHabitId(null) }}
             className={`px-6 py-3 rounded-xl font-medium transition-colors ${
               activeTab === 'overview'
-                ? 'bg-green-800 text-white shadow-sm'
-                : 'bg-white text-gray-600 border border-gray-200 hover:bg-green-50'
+                ? 'bg-secondary-green text-white shadow-sm'
+                : 'bg-white text-secondary-text border border-soft-border hover:bg-background-soft'
             }`}
           >
             Overview
@@ -412,8 +412,8 @@ export const Habits = () => {
             onClick={() => setActiveTab('habits')}
             className={`px-6 py-3 rounded-xl font-medium transition-colors ${
               activeTab === 'habits'
-                ? 'bg-green-800 text-white shadow-sm'
-                : 'bg-white text-gray-600 border border-gray-200 hover:bg-green-50'
+                ? 'bg-secondary-green text-white shadow-sm'
+                : 'bg-white text-secondary-text border border-soft-border hover:bg-background-soft'
             }`}
           >
             My Habits
@@ -422,8 +422,8 @@ export const Habits = () => {
             onClick={() => setActiveTab('tracking')}
             className={`px-6 py-3 rounded-xl font-medium transition-colors ${
               activeTab === 'tracking'
-                ? 'bg-green-800 text-white shadow-sm'
-                : 'bg-white text-gray-600 border border-gray-200 hover:bg-green-50'
+                ? 'bg-secondary-green text-white shadow-sm'
+                : 'bg-white text-secondary-text border border-soft-border hover:bg-background-soft'
             }`}
           >
             Daily Tracking
@@ -432,8 +432,8 @@ export const Habits = () => {
             onClick={() => setActiveTab('history')}
             className={`px-6 py-3 rounded-xl font-medium transition-colors ${
               activeTab === 'history'
-                ? 'bg-green-800 text-white shadow-sm'
-                : 'bg-white text-gray-600 border border-gray-200 hover:bg-green-50'
+                ? 'bg-secondary-green text-white shadow-sm'
+                : 'bg-white text-secondary-text border border-soft-border hover:bg-background-soft'
             }`}
           >
             History & Progress
@@ -445,7 +445,7 @@ export const Habits = () => {
       <div className="max-w-7xl mx-auto">
         {loading && (
           <div className="bg-white rounded-xl p-12 text-center shadow-sm">
-            <p className="font-serif text-gray-600">Loading...</p>
+            <p className="font-serif text-secondary-text">Loading...</p>
           </div>
         )}
 
@@ -458,33 +458,33 @@ export const Habits = () => {
         {/* Overview Tab */}
         {activeTab === 'overview' && (
           <section className="bg-white rounded-xl p-8 shadow-sm mb-8">
-            <h2 className="font-serif text-2xl font-bold text-gray-900 mb-6">
+            <h2 className="font-serif text-2xl font-bold text-primary-text mb-6">
               Habit Overview
             </h2>
 
             {/* Summary Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-              <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
-                <p className="font-serif text-sm text-gray-500">Active Habits</p>
-                <p className="font-serif text-2xl font-bold text-green-800">{activeHabits.length}</p>
+              <div className="bg-white rounded-lg p-6 shadow-sm border border-soft-border">
+                <p className="font-serif text-sm text-secondary-text">Active Habits</p>
+                <p className="font-serif text-2xl font-bold text-primary-green">{activeHabits.length}</p>
               </div>
-              <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
-                <p className="font-serif text-sm text-gray-500">Completed (Current Period)</p>
-                <p className="font-serif text-2xl font-bold text-green-800">{todayCompletedCount}</p>
+              <div className="bg-white rounded-lg p-6 shadow-sm border border-soft-border">
+                <p className="font-serif text-sm text-secondary-text">Completed (Current Period)</p>
+                <p className="font-serif text-2xl font-bold text-primary-green">{todayCompletedCount}</p>
               </div>
-              <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
-                <p className="font-serif text-sm text-gray-500">Remaining (Current Period)</p>
+              <div className="bg-white rounded-lg p-6 shadow-sm border border-soft-border">
+                <p className="font-serif text-sm text-secondary-text">Remaining (Current Period)</p>
                 <p className="font-serif text-2xl font-bold text-secondary-green">{Math.max(0, todayTotalCount - todayCompletedCount)}</p>
               </div>
             </div>
 
             {/* Today's Progress */}
             <div className="mb-8">
-              <h3 className="font-serif text-xl font-bold text-gray-800 mb-4">
+              <h3 className="font-serif text-xl font-bold text-primary-text mb-4">
                 Today's Habits
               </h3>
               {activeHabits.length === 0 ? (
-                <div className="text-center py-8 text-gray-500">
+                <div className="text-center py-8 text-secondary-text">
                   <p className="font-serif">No active habits yet.</p>
                   <p className="font-serif text-sm mt-2">Create your first habit in the My Habits tab.</p>
                 </div>
@@ -497,13 +497,13 @@ export const Habits = () => {
                     const hasValue = todayLog?.value !== null && todayLog?.value !== undefined
 
                     return (
-                      <div key={habit.id} className="flex items-center justify-between p-4 rounded-lg border border-gray-200 hover:border-green-200 transition-colors cursor-pointer" onClick={() => startTracking(habit.id)}>
+                      <div key={habit.id} className="flex items-center justify-between p-4 rounded-lg border border-soft-border hover:border-soft-border transition-colors cursor-pointer" onClick={() => startTracking(habit.id)}>
                         <div className="flex items-center gap-4">
                           <span className="text-2xl"><categoryInfo.Icon className="h-6 w-6" aria-hidden="true" /></span>
                           <div>
-                            <p className="font-serif font-medium text-gray-900">{habit.name}</p>
+                            <p className="font-serif font-medium text-primary-text">{habit.name}</p>
                             <p className="font-serif text-xs text-secondary-text">{habit.frequency === 'weekly' ? 'Weekly goal' : 'Daily goal'}</p>
-                            <p className="font-serif text-sm text-gray-500">
+                            <p className="font-serif text-sm text-secondary-text">
                               {habit.target_value && habit.target_unit
                                 ? `Target: ${habit.target_value} ${habit.target_unit}`
                                 : `Category: ${habit.category}`}
@@ -512,7 +512,7 @@ export const Habits = () => {
                         </div>
                         <div className="flex items-center gap-3">
                           {isCompleted ? (
-                            <span className="flex items-center gap-2 text-green-800 font-medium">
+                            <span className="flex items-center gap-2 text-primary-green font-medium">
                               <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Completed
                             </span>
                           ) : (
@@ -521,13 +521,13 @@ export const Habits = () => {
                                 e.stopPropagation()
                                 startTracking(habit.id)
                               }}
-                              className="px-4 py-2 rounded-lg border border-green-800 text-green-800 font-medium text-sm hover:bg-green-800 hover:text-white transition-colors"
+                              className="px-4 py-2 rounded-lg border border-primary-green text-primary-green font-medium text-sm hover:bg-secondary-green hover:text-white transition-colors"
                             >
                               {habit.frequency === 'weekly' ? 'Log this week' : 'Mark Complete'}
                             </button>
                           )}
                           {hasValue && todayLog?.value !== null && todayLog?.unit && (
-                            <span className="text-sm font-medium text-gray-600">
+                            <span className="text-sm font-medium text-secondary-text">
                               {todayLog.value} {todayLog.unit}
                             </span>
                           )}
@@ -541,38 +541,38 @@ export const Habits = () => {
 
             {/* Progress Summary */}
             <div>
-              <h3 className="font-serif text-xl font-bold text-gray-800 mb-4">
+              <h3 className="font-serif text-xl font-bold text-primary-text mb-4">
                 Progress Summary
               </h3>
               {habitStats.length === 0 ? (
-                <div className="text-center py-8 text-gray-500">
+                <div className="text-center py-8 text-secondary-text">
                   <p className="font-serif">No habit data yet.</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {habitStats.map(stat => (
-                    <div key={stat.id} className="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
+                    <div key={stat.id} className="bg-white rounded-lg p-6 shadow-sm border border-soft-border">
                       <div className="flex items-start justify-between mb-3">
                         <div>
-                          <p className="font-serif font-medium text-gray-900">{stat.name}</p>
-                          <p className="font-serif text-xs text-gray-500">
+                          <p className="font-serif font-medium text-primary-text">{stat.name}</p>
+                          <p className="font-serif text-xs text-secondary-text">
                             {getCategoryInfo(stat.category).label} Â· {stat.frequency === 'weekly' ? 'Weekly habit' : 'Daily habit'}
                           </p>
                         </div>
-                        <span className="text-2xl font-bold text-green-800">
+                        <span className="text-2xl font-bold text-primary-green">
                           {stat.weeklyPercentage === null ? 'N/A' : `${stat.weeklyPercentage}%`}
                         </span>
                       </div>
-                      <p className="font-serif text-sm text-gray-500 mb-2">
+                      <p className="font-serif text-sm text-secondary-text mb-2">
                         Last 7 days: {stat.weeklyCompleted}/{stat.weeklyExpected} {stat.frequency === 'weekly' ? 'week(s)' : 'day(s)'}
                       </p>
                       <p className="font-serif text-xs text-secondary-text mb-4">
                         Last 30 days: {stat.monthlyCompleted}/{stat.monthlyExpected} {stat.frequency === 'weekly' ? 'week(s)' : 'day(s)'}
                         {stat.monthlyPercentage === null ? '' : ` (${stat.monthlyPercentage}%)`}
                       </p>
-                      <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                      <div className="w-full bg-soft-sage rounded-full h-2 overflow-hidden">
                         <div
-                          className="h-full bg-green-800 rounded-full transition-all duration-500"
+                          className="h-full bg-secondary-green rounded-full transition-all duration-500"
                           style={{ width: `${Math.min(stat.weeklyPercentage ?? 0, 100)}%` }}
                         ></div>
                       </div>
@@ -588,7 +588,7 @@ export const Habits = () => {
         {activeTab === 'habits' && (
           <section className="bg-white rounded-xl p-8 shadow-sm mb-8">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="font-serif text-2xl font-bold text-gray-900">
+              <h2 className="font-serif text-2xl font-bold text-primary-text">
                 My Habits
               </h2>
             </div>
@@ -596,13 +596,13 @@ export const Habits = () => {
             {habits.length === 0 && (
               <div className="text-center py-12">
                 <div className="text-4xl mb-4">ðŸ“‹</div>
-                <h3 className="font-serif text-xl text-gray-600 mb-2">
+                <h3 className="font-serif text-xl text-secondary-text mb-2">
                   No habits yet
                 </h3>
-                <p className="font-serif text-gray-500 mb-6">
+                <p className="font-serif text-secondary-text mb-6">
                   Start building your wellness routine by creating your first habit.
                 </p>
-                <button onClick={() => setActiveTab('add-edit')} className="bg-green-800 text-white px-6 py-3 rounded-lg hover:bg-green-900 transition-colors font-medium">
+                <button onClick={() => setActiveTab('add-edit')} className="bg-secondary-green text-white px-6 py-3 rounded-lg hover:bg-primary-green transition-colors font-medium">
                   Create Your First Habit
                 </button>
               </div>
@@ -616,27 +616,27 @@ export const Habits = () => {
                   const isCompletedToday = todayLog?.completed || false
 
                   return (
-                    <div key={habit.id} className="bg-white rounded-xl p-6 shadow-sm border border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div key={habit.id} className="bg-white rounded-xl p-6 shadow-sm border border-soft-border flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div className="flex items-center gap-4 flex-1 min-w-0">
                         <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${categoryInfo.color}20`}>
                           <span className="text-xl"><categoryInfo.Icon className="h-6 w-6" aria-hidden="true" /></span>
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="font-serif font-medium text-gray-900 truncate">{habit.name}</p>
+                          <p className="font-serif font-medium text-primary-text truncate">{habit.name}</p>
                           {habit.description && (
-                            <p className="font-serif text-sm text-gray-500 truncate">{habit.description}</p>
+                            <p className="font-serif text-sm text-secondary-text truncate">{habit.description}</p>
                           )}
                           <div className="flex items-center gap-2 mt-2">
                             <span className={`text-xs font-medium px-2 py-1 rounded-full ${categoryInfo.color}10 text-${categoryInfo.color.replace('#', '')}`}>
                               {habit.category}
                             </span>
                             {habit.target_value && habit.target_unit && (
-                              <span className="text-xs font-medium text-gray-600 bg-gray-100 px-2 py-1 rounded-full">
+                              <span className="text-xs font-medium text-secondary-text bg-soft-mint px-2 py-1 rounded-full">
                                 {habit.target_value} {habit.target_unit}
                               </span>
                             )}
                             {habit.frequency === 'daily' && (
-                              <span className="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
+                              <span className="text-xs font-medium text-secondary-text bg-soft-mint px-2 py-1 rounded-full">
                                 Daily
                               </span>
                             )}
@@ -646,7 +646,7 @@ export const Habits = () => {
 
                       <div className="flex items-center gap-3">
                         {isCompletedToday ? (
-                          <span className="flex items-center gap-2 text-green-800 font-medium text-sm">
+                          <span className="flex items-center gap-2 text-primary-green font-medium text-sm">
                             <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Completed Today
                           </span>
                         ) : (
@@ -655,14 +655,14 @@ export const Habits = () => {
                               e.stopPropagation()
                               startTracking(habit.id)
                             }}
-                            className="px-4 py-2 rounded-lg border border-green-800 text-green-800 font-medium text-sm hover:bg-green-800 hover:text-white transition-colors"
+                            className="px-4 py-2 rounded-lg border border-primary-green text-primary-green font-medium text-sm hover:bg-secondary-green hover:text-white transition-colors"
                           >
                             Track
                           </button>
                         )}
                         <button
                           onClick={() => handleEditHabit(habit)}
-                          className="px-4 py-2 rounded-lg border border-input-border text-gray-600 font-medium text-sm hover:bg-green-50 hover:text-green-800 hover:border-green-800 transition-colors"
+                          className="px-4 py-2 rounded-lg border border-input-border text-secondary-text font-medium text-sm hover:bg-background-soft hover:text-primary-green hover:border-primary-green transition-colors"
                         >
                           Edit
                         </button>
@@ -684,14 +684,14 @@ export const Habits = () => {
         {/* Add/Edit Habit Tab */}
         {activeTab === 'add-edit' && (
           <section className="bg-white rounded-xl p-8 shadow-sm mb-8 max-w-2xl mx-auto">
-            <h2 className="font-serif text-2xl font-bold text-gray-900 mb-6">
+            <h2 className="font-serif text-2xl font-bold text-primary-text mb-6">
               {editingHabitId ? 'Edit Habit' : 'Create New Habit'}
             </h2>
 
             <form onSubmit={handleHabitSubmit} className="space-y-6">
               {editingHabitId && (
-                <div className="bg-gray-50 rounded-lg p-4 mb-6 border border-gray-200">
-                  <p className="font-serif text-sm text-gray-500 mb-2">
+                <div className="bg-background-soft rounded-lg p-4 mb-6 border border-soft-border">
+                  <p className="font-serif text-sm text-secondary-text mb-2">
                     Editing existing habit. Changes will apply to all future tracking.
                   </p>
                   <button
@@ -706,7 +706,7 @@ export const Habits = () => {
                       setHabitFrequency('daily')
                       setHabitIsActive(true)
                     }}
-                    className="text-green-800 text-sm hover:text-green-900 underline underline-offset-2"
+                    className="text-primary-green text-sm hover:text-green-900 underline underline-offset-2"
                   >
                     Cancel editing
                   </button>
@@ -714,7 +714,7 @@ export const Habits = () => {
               )}
 
               <div className="space-y-3">
-                <label className="block font-serif font-semibold text-gray-700">
+                <label className="block font-serif font-semibold text-primary-text">
                   Habit Name
                 </label>
                 <input
@@ -722,13 +722,13 @@ export const Habits = () => {
                   value={habitName}
                   onChange={(e) => setHabitName(e.target.value)}
                   placeholder="e.g., Drink water, Morning walk, Meditation"
-                  className="w-full rounded-lg border border-input-border focus:border-green-700 focus:ring-2 focus:ring-green-100 p-3 font-serif text-sm"
+                  className="w-full rounded-lg border border-input-border focus:border-primary-green focus:ring-2 focus:ring-soft-mint p-3 font-serif text-sm"
                   required
                 />
               </div>
 
               <div className="space-y-3">
-                <label className="block font-serif font-semibold text-gray-700">
+                <label className="block font-serif font-semibold text-primary-text">
                   Description (Optional)
                 </label>
                 <textarea
@@ -736,12 +736,12 @@ export const Habits = () => {
                   onChange={(e) => setHabitDescription(e.target.value)}
                   rows={2}
                   placeholder="What is this habit about?"
-                  className="w-full rounded-lg border border-input-border focus:border-green-700 focus:ring-2 focus:ring-green-100 p-3 font-serif text-sm"
+                  className="w-full rounded-lg border border-input-border focus:border-primary-green focus:ring-2 focus:ring-soft-mint p-3 font-serif text-sm"
                 />
               </div>
 
               <div className="space-y-3">
-                <label className="block font-serif font-semibold text-gray-700">
+                <label className="block font-serif font-semibold text-primary-text">
                   Category
                 </label>
                 <div className="flex gap-3">
@@ -753,7 +753,7 @@ export const Habits = () => {
                       className={`px-4 py-2 rounded-lg border transition-colors text-sm font-medium ${
                         habitCategory === cat.value
                           ? `border-${cat.color.replace('#', '')} bg-${cat.color.replace('#', '')}10 text-${cat.color.replace('#', '')}`
-                          : 'border-gray-200 text-gray-600 hover:border-green-200'
+                          : 'border-soft-border text-secondary-text hover:border-soft-border'
                       }`}
                     >
                       <cat.Icon className="h-4 w-4" aria-hidden="true" /> {cat.label}
@@ -764,7 +764,7 @@ export const Habits = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-3">
-                  <label className="block font-serif font-semibold text-gray-700">
+                  <label className="block font-serif font-semibold text-primary-text">
                     Target Value (Optional)
                   </label>
                   <input
@@ -773,15 +773,15 @@ export const Habits = () => {
                     onChange={(e) => setHabitTargetValue(e.target.value)}
                     placeholder="e.g., 8, 30, 10"
                     min="0"
-                    className="w-full rounded-lg border border-input-border focus:border-green-700 focus:ring-2 focus:ring-green-100 p-3 font-serif text-sm"
+                    className="w-full rounded-lg border border-input-border focus:border-primary-green focus:ring-2 focus:ring-soft-mint p-3 font-serif text-sm"
                   />
-                  <p className="font-serif text-xs text-gray-500">
+                  <p className="font-serif text-xs text-secondary-text">
                     Your personal target (not a medical recommendation)
                   </p>
                 </div>
 
                 <div className="space-y-3">
-                  <label className="block font-serif font-semibold text-gray-700">
+                  <label className="block font-serif font-semibold text-primary-text">
                     Target Unit (Optional)
                   </label>
                   <input
@@ -789,16 +789,16 @@ export const Habits = () => {
                     value={habitTargetUnit}
                     onChange={(e) => setHabitTargetUnit(e.target.value)}
                     placeholder="e.g., glasses, minutes, sessions"
-                    className="w-full rounded-lg border border-input-border focus:border-green-700 focus:ring-2 focus:ring-green-100 p-3 font-serif text-sm"
+                    className="w-full rounded-lg border border-input-border focus:border-primary-green focus:ring-2 focus:ring-soft-mint p-3 font-serif text-sm"
                   />
-                  <p className="font-serif text-xs text-gray-500">
+                  <p className="font-serif text-xs text-secondary-text">
                     Unit of measurement for your target
                   </p>
                 </div>
               </div>
 
               <div className="space-y-3">
-                <label className="block font-serif font-semibold text-gray-700">
+                <label className="block font-serif font-semibold text-primary-text">
                   Frequency
                 </label>
                 <div className="flex gap-3">
@@ -809,8 +809,8 @@ export const Habits = () => {
                       onClick={() => setHabitFrequency(freq.value)}
                       className={`px-4 py-2 rounded-lg border transition-colors text-sm font-medium ${
                         habitFrequency === freq.value
-                          ? 'border-green-800 bg-green-100 text-green-800'
-                          : 'border-gray-200 text-gray-600 hover:border-green-200'
+                          ? 'border-primary-green bg-soft-mint text-primary-green'
+                          : 'border-soft-border text-secondary-text hover:border-soft-border'
                       }`}
                     >
                       {freq.label}
@@ -825,11 +825,11 @@ export const Habits = () => {
                     type="checkbox"
                     checked={habitIsActive}
                     onChange={(e) => setHabitIsActive(e.target.checked)}
-                    className="rounded border-input-border accent-green-800 focus:ring-green-700"
+                    className="rounded border-input-border accent-green-800 focus:ring-primary-green"
                   />
-                  <span className="font-serif text-sm text-gray-700">Active habit</span>
+                  <span className="font-serif text-sm text-primary-text">Active habit</span>
                 </label>
-                <p className="font-serif text-xs text-gray-500">
+                <p className="font-serif text-xs text-secondary-text">
                   Inactive habits won't appear in daily tracking
                 </p>
               </div>
@@ -837,7 +837,7 @@ export const Habits = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-green-800 text-white font-semibold py-3 rounded-xl hover:bg-green-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-secondary-green text-white font-semibold py-3 rounded-xl hover:bg-primary-green transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? 'Saving...' : editingHabitId ? 'Update Habit' : 'Create Habit'}
               </button>
@@ -848,13 +848,13 @@ export const Habits = () => {
         {/* Daily Tracking Tab */}
         {activeTab === 'tracking' && (
           <section className="bg-white rounded-xl p-8 shadow-sm mb-8 max-w-lg mx-auto">
-            <h2 className="font-serif text-2xl font-bold text-gray-900 mb-6">
+            <h2 className="font-serif text-2xl font-bold text-primary-text mb-6">
               Daily Tracking
             </h2>
 
             <form onSubmit={handleLogSubmit} className="space-y-6">
               <div className="space-y-3">
-                <label className="block font-serif font-semibold text-gray-700">
+                <label className="block font-serif font-semibold text-primary-text">
                   Select Habit
                 </label>
                 <div>
@@ -870,20 +870,20 @@ export const Habits = () => {
                         className={`flex items-center gap-3 px-4 py-3 rounded-lg border transition-colors ${
                           isSelected
                             ? `border-${categoryInfo.color.replace('#', '')} bg-${categoryInfo.color.replace('#', '')}10`
-                            : 'border-gray-200 hover:border-green-200 hover:bg-green-50'
+                            : 'border-soft-border hover:border-soft-border hover:bg-background-soft'
                         }`}
                       >
                         <span className="text-xl"><categoryInfo.Icon className="h-6 w-6" aria-hidden="true" /></span>
                         <div className="flex-1 min-w-0">
-                          <p className="font-serif font-medium text-gray-900 truncate">{habit.name}</p>
-                          <p className="font-serif text-xs text-gray-500">
+                          <p className="font-serif font-medium text-primary-text truncate">{habit.name}</p>
+                          <p className="font-serif text-xs text-secondary-text">
                             {habit.target_value && habit.target_unit
                               ? `Target: ${habit.target_value} ${habit.target_unit}`
                               : `Category: ${habit.category}`}
                           </p>
                         </div>
                         {todayLog && (
-                          <span className={`text-xs font-medium ${todayLog.completed ? 'text-green-800' : 'text-secondary-text'}`}>
+                          <span className={`text-xs font-medium ${todayLog.completed ? 'text-primary-green' : 'text-secondary-text'}`}>
                             {todayLog.completed ? 'Completed' : 'Pending'}
                           </span>
                         )}
@@ -894,12 +894,12 @@ export const Habits = () => {
               </div>
 
               {trackingHabitId && (
-                <div className="bg-gray-50 rounded-lg p-6 border border-gray-200 space-y-5">
+                <div className="bg-background-soft rounded-lg p-6 border border-soft-border space-y-5">
                   <div>
-                    <h3 className="font-serif text-lg font-bold text-gray-800 mb-3">
+                    <h3 className="font-serif text-lg font-bold text-primary-text mb-3">
                       Track: {habits.find(h => h.id === trackingHabitId)?.name}
                     </h3>
-                    <p className="font-serif text-sm text-gray-500 mb-3">
+                    <p className="font-serif text-sm text-secondary-text mb-3">
                       Date: {formatDate(trackingDate || todayStr)}
                     </p>
 
@@ -909,13 +909,13 @@ export const Habits = () => {
                           type="checkbox"
                           checked={trackingCompleted}
                           onChange={(e) => setTrackingCompleted(e.target.checked)}
-                          className="rounded border-input-border accent-green-800 focus:ring-green-700"
+                          className="rounded border-input-border accent-green-800 focus:ring-primary-green"
                         />
-                        <span className="font-serif text-sm text-gray-700">Mark as completed</span>
+                        <span className="font-serif text-sm text-primary-text">Mark as completed</span>
                       </label>
 
                       <div className="space-y-2">
-                        <label className="block font-serif font-semibold text-gray-700">
+                        <label className="block font-serif font-semibold text-primary-text">
                           Value (Optional)
                         </label>
                         <input
@@ -924,15 +924,15 @@ export const Habits = () => {
                           onChange={(e) => setTrackingValue(e.target.value)}
                           min="0"
                           placeholder="e.g., 8, 30"
-                          className="w-full rounded-lg border border-input-border focus:border-green-700 focus:ring-2 focus:ring-green-100 p-3 font-serif text-sm"
+                          className="w-full rounded-lg border border-input-border focus:border-primary-green focus:ring-2 focus:ring-soft-mint p-3 font-serif text-sm"
                         />
-                        <p className="font-serif text-xs text-gray-500">
+                        <p className="font-serif text-xs text-secondary-text">
                           Numeric value for your target (e.g., glasses of water, minutes of activity)
                         </p>
                       </div>
 
                       <div className="space-y-2">
-                        <label className="block font-serif font-semibold text-gray-700">
+                        <label className="block font-serif font-semibold text-primary-text">
                           Unit (Optional)
                         </label>
                         <input
@@ -940,12 +940,12 @@ export const Habits = () => {
                           value={trackingUnit}
                           onChange={(e) => setTrackingUnit(e.target.value)}
                           placeholder="e.g., glasses, minutes"
-                          className="w-full rounded-lg border border-input-border focus:border-green-700 focus:ring-2 focus:ring-green-100 p-3 font-serif text-sm"
+                          className="w-full rounded-lg border border-input-border focus:border-primary-green focus:ring-2 focus:ring-soft-mint p-3 font-serif text-sm"
                         />
                       </div>
 
                       <div className="space-y-2">
-                        <label className="block font-serif font-semibold text-gray-700">
+                        <label className="block font-serif font-semibold text-primary-text">
                           Notes (Optional)
                         </label>
                         <textarea
@@ -953,12 +953,12 @@ export const Habits = () => {
                           onChange={(e) => setTrackingNotes(e.target.value)}
                           rows={2}
                           placeholder="How did it go?"
-                          className="w-full rounded-lg border border-input-border focus:border-green-700 focus:ring-2 focus:ring-green-100 p-3 font-serif text-sm"
+                          className="w-full rounded-lg border border-input-border focus:border-primary-green focus:ring-2 focus:ring-soft-mint p-3 font-serif text-sm"
                         />
                       </div>
 
                       <div className="space-y-2">
-                        <label className="block font-serif font-semibold text-gray-700">
+                        <label className="block font-serif font-semibold text-primary-text">
                           Date
                         </label>
                         <input
@@ -966,7 +966,7 @@ export const Habits = () => {
                           value={trackingDate || ''}
                           onChange={(e) => setTrackingDate(e.target.value)}
                           max={todayStr}
-                          className="w-full rounded-lg border border-input-border focus:border-green-700 focus:ring-2 focus:ring-green-100 p-3 font-serif text-sm"
+                          className="w-full rounded-lg border border-input-border focus:border-primary-green focus:ring-2 focus:ring-soft-mint p-3 font-serif text-sm"
                         />
                       </div>
                     </div>
@@ -975,7 +975,7 @@ export const Habits = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full bg-green-800 text-white font-semibold py-3 rounded-xl hover:bg-green-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full bg-secondary-green text-white font-semibold py-3 rounded-xl hover:bg-primary-green transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {loading ? 'Saving...' : 'Save Progress'}
                   </button>
@@ -988,17 +988,17 @@ export const Habits = () => {
         {/* History & Progress Tab */}
         {activeTab === 'history' && (
           <section className="bg-white rounded-xl p-8 shadow-sm mb-8">
-            <h2 className="font-serif text-2xl font-bold text-gray-900 mb-6">
+            <h2 className="font-serif text-2xl font-bold text-primary-text mb-6">
               History & Progress
             </h2>
 
             {habits.length === 0 && (
               <div className="text-center py-12">
                 <div className="text-4xl mb-4">ðŸ“Š</div>
-                <h3 className="font-serif text-xl text-gray-600 mb-2">
+                <h3 className="font-serif text-xl text-secondary-text mb-2">
                   No habit data yet
                 </h3>
-                <p className="font-serif text-gray-500 mb-6">
+                <p className="font-serif text-secondary-text mb-6">
                   Create some habits and track your progress to see your history.
                 </p>
               </div>
@@ -1008,17 +1008,17 @@ export const Habits = () => {
               <div className="space-y-8">
                 {/* Weekly Summary */}
                 <div>
-                  <h3 className="font-serif text-xl font-bold text-gray-800 mb-4">
+                  <h3 className="font-serif text-xl font-bold text-primary-text mb-4">
                     Weekly Summary (Last 7 Days)
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {habitStats.slice(0, 3).map(stat => (
-                      <div key={stat.id} className="bg-white p-5 rounded-lg shadow-sm border border-gray-200">
-                        <p className="font-serif text-sm text-gray-500">{stat.name}</p>
-                        <p className="font-serif text-2xl font-bold text-green-800">
+                      <div key={stat.id} className="bg-white p-5 rounded-lg shadow-sm border border-soft-border">
+                        <p className="font-serif text-sm text-secondary-text">{stat.name}</p>
+                        <p className="font-serif text-2xl font-bold text-primary-green">
                           {stat.weeklyCompleted}/{stat.weeklyTotal}
                         </p>
-                        <p className="font-serif text-sm text-gray-500">
+                        <p className="font-serif text-sm text-secondary-text">
                           {stat.weeklyPercentage}% completion
                         </p>
                       </div>
@@ -1028,17 +1028,17 @@ export const Habits = () => {
 
                 {/* Monthly Summary */}
                 <div>
-                  <h3 className="font-serif text-xl font-bold text-gray-800 mb-4">
+                  <h3 className="font-serif text-xl font-bold text-primary-text mb-4">
                     Monthly Summary (Last 30 Days)
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {habitStats.map(stat => (
-                      <div key={stat.id} className="bg-white p-5 rounded-lg shadow-sm border border-gray-200">
-                        <p className="font-serif text-sm text-gray-500">{stat.name}</p>
-                        <p className="font-serif text-2xl font-bold text-green-800">
+                      <div key={stat.id} className="bg-white p-5 rounded-lg shadow-sm border border-soft-border">
+                        <p className="font-serif text-sm text-secondary-text">{stat.name}</p>
+                        <p className="font-serif text-2xl font-bold text-primary-green">
                           {stat.monthlyCompleted}/{stat.monthlyTotal}
                         </p>
-                        <p className="font-serif text-sm text-gray-500">
+                        <p className="font-serif text-sm text-secondary-text">
                           {stat.monthlyPercentage}% completion
                         </p>
                       </div>
@@ -1048,43 +1048,43 @@ export const Habits = () => {
 
                 {/* Habit History Table */}
                 <div>
-                  <h3 className="font-serif text-xl font-bold text-gray-800 mb-4">
+                  <h3 className="font-serif text-xl font-bold text-primary-text mb-4">
                     Recent Activity
                   </h3>
                   {logs.length === 0 ? (
-                    <div className="text-center py-8 text-gray-500">
+                    <div className="text-center py-8 text-secondary-text">
                       <p className="font-serif">No activity logged yet.</p>
                     </div>
                   ) : (
                     <div className="overflow-x-auto">
                       <table className="w-full border-collapse">
                         <thead>
-                          <tr className="border-b border-gray-200 text-left">
-                            <th className="py-3 font-serif font-medium text-gray-600">Date</th>
-                            <th className="py-3 font-serif font-medium text-gray-600">Habit</th>
-                            <th className="py-3 font-serif font-medium text-gray-600">Status</th>
-                            <th className="py-3 font-serif font-medium text-gray-600 text-right">Value</th>
+                          <tr className="border-b border-soft-border text-left">
+                            <th className="py-3 font-serif font-medium text-secondary-text">Date</th>
+                            <th className="py-3 font-serif font-medium text-secondary-text">Habit</th>
+                            <th className="py-3 font-serif font-medium text-secondary-text">Status</th>
+                            <th className="py-3 font-serif font-medium text-secondary-text text-right">Value</th>
                           </tr>
                         </thead>
                         <tbody>
                           {logs.slice(0, 20).map(log => {
                             const habit = habits.find(h => h.id === log.habit_id)
                             return (
-                              <tr key={log.id} className="border-b border-gray-100 hover:bg-gray-50">
-                                <td className="py-3 font-serif text-gray-900">
+                              <tr key={log.id} className="border-b border-soft-border hover:bg-background-soft">
+                                <td className="py-3 font-serif text-primary-text">
                                   {formatDate(log.logged_date)}
                                 </td>
-                                <td className="py-3 font-serif text-gray-600">
+                                <td className="py-3 font-serif text-secondary-text">
                                   {habit?.name || 'Unknown Habit'}
                                 </td>
                                 <td className="py-3">
                                   {log.completed ? (
-                                    <span className="text-green-800 font-medium text-sm"><CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Completed</span>
+                                    <span className="text-primary-green font-medium text-sm"><CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Completed</span>
                                   ) : (
-                                    <span className="text-gray-500 font-medium text-sm">Not Completed</span>
+                                    <span className="text-secondary-text font-medium text-sm">Not Completed</span>
                                   )}
                                 </td>
-                                <td className="py-3 font-serif text-gray-600 text-right">
+                                <td className="py-3 font-serif text-secondary-text text-right">
                                   {log.value !== null && log.value !== undefined && log.unit ? (
                                     `${log.value} ${log.unit}`
                                   ) : (

@@ -21,7 +21,7 @@ export const AuthLayout = ({
             <img src={logo} alt="WellNest" className="h-8 w-auto" width={640} height={322} />
           </span>
           <div>
-            <p className="text-title font-bold">A calmer way to care for yourself.</p>
+            <p className="text-title font-bold text-white">A calmer way to care for yourself.</p>
             <p className="mt-2 text-body-sm text-white/85">
               Wellness information, personal tools and supportive guidance in one place.
             </p>

@@ -49,7 +49,7 @@ export const CtaSection = () => {
         Join millions of people worldwide who are already improving their wellbeing.
       </p>
       <div className="flex gap-3 flex-col sm:flex-row justify-center flex-wrap">
-        <a href="/signup" className="font-semibold px-4 py-2.5 rounded-lg bg-white text-[var(--wellnest-primaryGreen)] text-sm hover:bg-green-50 transition-colors">
+        <a href="/signup" className="font-semibold px-4 py-2.5 rounded-lg bg-white text-[var(--wellnest-primaryGreen)] text-sm hover:bg-background-soft transition-colors">
           Sign Up Free
         </a>
         <a href="/library" className="font-semibold px-4 py-2.5 rounded-lg bg-white text-white border-2 border-white hover:text-white hover:bg-[rgba(255,255,255,0.2)] transition-colors">

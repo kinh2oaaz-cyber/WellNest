@@ -1,5 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { Button } from '@astryxdesign/core/Button'
+import { TextInput } from '@astryxdesign/core/TextInput'
 import { supabase } from '../services/api'
 import { AuthLayout } from '../components/auth/AuthLayout'
 
@@ -101,37 +103,29 @@ export const ResetPassword = () => {
               {error}
             </div>
           )}
-          <div>
-            <label htmlFor="new-password" className="label">
-              New password
-            </label>
-            <input
-              id="new-password"
-              type="password"
-              autoComplete="new-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="input"
-            />
-          </div>
-          <div>
-            <label htmlFor="confirm-password" className="label">
-              Confirm new password
-            </label>
-            <input
-              id="confirm-password"
-              type="password"
-              autoComplete="new-password"
-              value={confirm}
-              onChange={(e) => setConfirm(e.target.value)}
-              required
-              className="input"
-            />
-          </div>
-          <button type="submit" disabled={loading} className="btn btn-primary w-full">
-            {loading ? 'Updating…' : 'Update password'}
-          </button>
+          <TextInput
+            label="New password"
+            type="password"
+            autoComplete="new-password"
+            value={password}
+            onChange={setPassword}
+            isRequired
+          />
+          <TextInput
+            label="Confirm new password"
+            type="password"
+            autoComplete="new-password"
+            value={confirm}
+            onChange={setConfirm}
+            isRequired
+          />
+          <Button
+            label={loading ? 'Updating…' : 'Update password'}
+            type="submit"
+            variant="primary"
+            width="100%"
+            isLoading={loading}
+          />
         </form>
       )}
     </AuthLayout>

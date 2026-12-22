@@ -257,10 +257,10 @@ const CATEGORIES: Category[] = ['All', 'Breathing', 'Mindfulness', 'Relaxation',
 
 const categoryMeta: Record<Exclude<Category, 'All'>, { icon: any; color: string; bg: string }> = {
   'Breathing': { icon: Wind, color: 'text-primary-green', bg: 'bg-soft-sage/20' },
-  'Mindfulness': { icon: Flower2, color: 'text-green-700', bg: 'bg-soft-sage' },
+  'Mindfulness': { icon: Flower2, color: 'text-secondary-green', bg: 'bg-soft-sage' },
   'Relaxation': { icon: Heart, color: 'text-primary-green', bg: 'bg-soft-mint' },
   'Stress Management': { icon: BookOpen, color: 'text-primary-green', bg: 'bg-soft-sage' },
-  'Daily Self-Care': { icon: Sun, color: 'text-green-900', bg: 'bg-green-100' },
+  'Daily Self-Care': { icon: Sun, color: 'text-green-900', bg: 'bg-soft-mint' },
 }
 
 function usePrefersReducedMotion() {
@@ -343,7 +343,7 @@ export const SelfCare = () => {
         </div>
 
         {/* Current session plan (local only, no fabricated history) */}
-        <section className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 mb-10" aria-labelledby="session-plan-heading">
+        <section className="bg-white rounded-2xl p-6 shadow-sm border border-soft-border mb-10" aria-labelledby="session-plan-heading">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
               <h2 id="session-plan-heading" className="font-serif text-xl font-bold text-primary-text">Your self-care session (this visit)</h2>
@@ -397,7 +397,7 @@ export const SelfCare = () => {
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green focus-visible:ring-offset-2 ${
                   selectedCategory === cat
                     ? 'bg-primary-green text-white'
-                    : 'bg-white text-primary-text border border-gray-200 hover:border-soft-sage hover:bg-soft-sage/10'
+                    : 'bg-white text-primary-text border border-soft-border hover:border-soft-sage hover:bg-soft-sage/10'
                 }`}
               >
                 {cat}
@@ -460,14 +460,14 @@ function ActivityCard({
   const meta = categoryMeta[activity.category]
   const Icon = meta.icon
   return (
-    <article className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col">
+    <article className="bg-white rounded-2xl p-6 shadow-sm border border-soft-border flex flex-col">
       <div className="flex items-start justify-between gap-3 mb-4">
         <div className={`w-12 h-12 rounded-xl ${meta.bg} flex items-center justify-center flex-shrink-0`}>
           <Icon className={`w-6 h-6 ${meta.color}`} aria-hidden="true" />
         </div>
         <div className="flex items-center gap-2">
           {completed && (
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-green-700 bg-green-50 px-2 py-1 rounded-full">
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-secondary-green bg-background-soft px-2 py-1 rounded-full">
               <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" /> Done this visit
             </span>
           )}
@@ -495,7 +495,7 @@ function ActivityCard({
         <button
           onClick={onToggleSelect}
           className={`px-4 py-2.5 rounded-xl border font-medium text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green focus-visible:ring-offset-2 ${
-            selected ? 'border-primary-green text-primary-green bg-soft-sage/10' : 'border-gray-200 text-secondary-text hover:border-soft-sage'
+            selected ? 'border-primary-green text-primary-green bg-soft-sage/10' : 'border-soft-border text-secondary-text hover:border-soft-sage'
           }`}
           aria-pressed={selected}
           aria-label={selected ? `Remove ${activity.title} from session` : `Add ${activity.title} to session`}
@@ -533,14 +533,14 @@ function ActivityRunner({
         tabIndex={-1}
         className="bg-white rounded-3xl shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto focus:outline-none"
       >
-        <div className="sticky top-0 bg-white rounded-t-3xl border-b border-gray-100 px-6 py-4 flex items-center justify-between gap-4">
+        <div className="sticky top-0 bg-white rounded-t-3xl border-b border-soft-border px-6 py-4 flex items-center justify-between gap-4">
           <div>
             <p className="text-xs text-primary-green font-medium uppercase tracking-wide">{activity.category}</p>
             <h2 className="font-serif text-2xl font-bold text-primary-text">{activity.title}</h2>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl hover:bg-gray-100 text-secondary-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
+            className="p-2 rounded-xl hover:bg-soft-mint text-secondary-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
             aria-label="Close activity"
           >
             <X className="w-5 h-5" />
@@ -808,7 +808,7 @@ function BreathingExercise({
         <button
           type="button"
           onClick={onToggleReduceMotion}
-          className="inline-flex items-center gap-2 text-sm text-secondary-text hover:text-primary-text px-3 py-2 rounded-lg border border-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
+          className="inline-flex items-center gap-2 text-sm text-secondary-text hover:text-primary-text px-3 py-2 rounded-lg border border-soft-border focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
           aria-pressed={reduceMotion}
         >
           <Accessibility className="w-4 h-4" aria-hidden="true" />
@@ -862,7 +862,7 @@ function BreathingExercise({
             <p className="text-amber-700 font-medium">Paused — resume when you are ready.</p>
           )}
           {completed && (
-            <p className="text-green-700 font-medium">Well done. You completed your breathing session.</p>
+            <p className="text-secondary-green font-medium">Well done. You completed your breathing session.</p>
           )}
           {!running && !completed && (
             <p className="text-secondary-text">Press Start when you're ready. Breathe gently and comfortably.</p>
@@ -875,7 +875,7 @@ function BreathingExercise({
           <span>Session progress</span>
           <span>{formatTime(totalRemaining)} remaining</span>
         </div>
-        <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden" aria-hidden="true">
+        <div className="w-full bg-soft-mint rounded-full h-2 overflow-hidden" aria-hidden="true">
           <div className="h-full bg-primary-green rounded-full transition-all duration-300" style={{ width: `${Math.min(100, Math.max(0, totalProgress))}%` }} />
         </div>
         {running && !completed && (
@@ -893,7 +893,7 @@ function BreathingExercise({
           </button>
         )}
         {running && !paused && !completed && (
-          <button onClick={pause} className="inline-flex items-center gap-2 bg-white border border-gray-200 text-primary-text px-6 py-3 rounded-xl font-medium hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green focus-visible:ring-offset-2">
+          <button onClick={pause} className="inline-flex items-center gap-2 bg-white border border-soft-border text-primary-text px-6 py-3 rounded-xl font-medium hover:bg-background-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green focus-visible:ring-offset-2">
             <Pause className="w-4 h-4" aria-hidden="true" /> Pause
           </button>
         )}
@@ -903,13 +903,13 @@ function BreathingExercise({
           </button>
         )}
         {(running || completed) && (
-          <button onClick={stop} className="inline-flex items-center gap-2 bg-white border border-gray-200 text-primary-text px-6 py-3 rounded-xl font-medium hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green focus-visible:ring-offset-2">
+          <button onClick={stop} className="inline-flex items-center gap-2 bg-white border border-soft-border text-primary-text px-6 py-3 rounded-xl font-medium hover:bg-background-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green focus-visible:ring-offset-2">
             {completed ? <RotateCcw className="w-4 h-4" aria-hidden="true" /> : <Square className="w-4 h-4" aria-hidden="true" />}
             {completed ? 'Restart' : 'Stop'}
           </button>
         )}
         {completed && (
-          <button onClick={onComplete} className="inline-flex items-center gap-2 bg-green-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-green-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2">
+          <button onClick={onComplete} className="inline-flex items-center gap-2 bg-secondary-green text-white px-6 py-3 rounded-xl font-medium hover:bg-secondary-green focus:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2">
             <CheckCircle2 className="w-4 h-4" aria-hidden="true" /> Mark complete & close
           </button>
         )}
@@ -947,7 +947,7 @@ function GuidedSteps({ activity, onComplete }: { activity: Activity; onComplete:
           <span>Progress</span>
           <span>{done ? 'Complete' : started ? `Step ${stepIndex + 1} of ${total}` : `${total} steps`}</span>
         </div>
-        <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
+        <div className="w-full bg-soft-mint rounded-full h-2 overflow-hidden">
           <div className="h-full bg-primary-green rounded-full transition-all duration-300" style={{ width: `${done ? 100 : started ? ((stepIndex) / total) * 100 : 0}%` }} />
         </div>
       </div>
@@ -975,10 +975,10 @@ function GuidedSteps({ activity, onComplete }: { activity: Activity; onComplete:
           <p className="font-serif text-2xl text-primary-text mb-6 max-w-xl" aria-live="polite">{step}</p>
           {paused && <p className="text-sm text-amber-700 bg-amber-50 px-3 py-1 rounded-full mb-4">Paused — take your time.</p>}
           <div className="flex flex-wrap justify-center gap-3">
-            <button onClick={prev} disabled={stepIndex === 0} className="px-5 py-2.5 rounded-xl border border-gray-200 text-primary-text font-medium disabled:opacity-40 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green">
+            <button onClick={prev} disabled={stepIndex === 0} className="px-5 py-2.5 rounded-xl border border-soft-border text-primary-text font-medium disabled:opacity-40 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green">
               Back
             </button>
-            <button onClick={() => setPaused(p => !p)} className="px-5 py-2.5 rounded-xl border border-gray-200 text-primary-text font-medium hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green">
+            <button onClick={() => setPaused(p => !p)} className="px-5 py-2.5 rounded-xl border border-soft-border text-primary-text font-medium hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green">
               {paused ? 'Resume' : 'Pause'}
             </button>
             <button onClick={next} className="inline-flex items-center gap-2 bg-primary-green text-white px-6 py-2.5 rounded-xl font-medium hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green">
@@ -991,11 +991,11 @@ function GuidedSteps({ activity, onComplete }: { activity: Activity; onComplete:
 
       {done && (
         <div className="bg-soft-sage/40 border border-soft-sage rounded-2xl p-8 text-center">
-          <CheckCircle2 className="w-12 h-12 text-green-700 mx-auto mb-3" aria-hidden="true" />
+          <CheckCircle2 className="w-12 h-12 text-secondary-green mx-auto mb-3" aria-hidden="true" />
           <h3 className="font-serif text-2xl font-bold text-primary-text mb-2">Activity complete</h3>
           <p className="text-secondary-text mb-6">Nice work taking time for yourself. You can return to this activity any time.</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <button onClick={start} className="inline-flex items-center gap-2 bg-white border border-gray-200 text-primary-text px-5 py-2.5 rounded-xl font-medium hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green">
+            <button onClick={start} className="inline-flex items-center gap-2 bg-white border border-soft-border text-primary-text px-5 py-2.5 rounded-xl font-medium hover:bg-background-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green">
               <RotateCcw className="w-4 h-4" aria-hidden="true" /> Do again
             </button>
             <button onClick={onComplete} className="inline-flex items-center gap-2 bg-primary-green text-white px-6 py-2.5 rounded-xl font-medium hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green">

@@ -31,7 +31,7 @@ type ArticleDetail = {
 const categoryStyle: Record<string, string> = {
   'General Health': 'bg-soft-sage text-primary-green',
   Nutrition: 'bg-soft-mint text-primary-green',
-  Sleep: 'bg-green-100 text-green-800',
+  Sleep: 'bg-soft-mint text-primary-green',
   'Physical Wellbeing': 'bg-[#E1EFE5] text-primary-green',
   'Mental Wellbeing': 'bg-soft-sage text-primary-green',
   'Preventive Care': 'bg-[#EAF3EC] text-primary-green',
@@ -218,11 +218,11 @@ export const ArticleDetail = () => {
 
         {/* Loading */}
         {loading && (
-          <div aria-busy="true" aria-live="polite" className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
-            <div className="h-6 bg-gray-100 rounded w-1/4 mb-5 animate-pulse" />
-            <div className="h-10 bg-gray-100 rounded w-3/4 mb-4 animate-pulse" />
-            <div className="h-4 bg-gray-100 rounded w-full mb-2 animate-pulse" />
-            <div className="h-4 bg-gray-100 rounded w-5/6 mb-6 animate-pulse" />
+          <div aria-busy="true" aria-live="polite" className="bg-white rounded-2xl p-8 shadow-sm border border-soft-border">
+            <div className="h-6 bg-soft-mint rounded w-1/4 mb-5 animate-pulse" />
+            <div className="h-10 bg-soft-mint rounded w-3/4 mb-4 animate-pulse" />
+            <div className="h-4 bg-soft-mint rounded w-full mb-2 animate-pulse" />
+            <div className="h-4 bg-soft-mint rounded w-5/6 mb-6 animate-pulse" />
             <span className="sr-only">Loading article…</span>
           </div>
         )}
@@ -242,7 +242,7 @@ export const ArticleDetail = () => {
               </button>
               <Link
                 to="/library"
-                className="inline-flex items-center gap-2 bg-white border border-gray-200 text-primary-text px-5 py-2.5 rounded-xl font-medium hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
+                className="inline-flex items-center gap-2 bg-white border border-soft-border text-primary-text px-5 py-2.5 rounded-xl font-medium hover:bg-background-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
               >
                 Back to library
               </Link>
@@ -252,7 +252,7 @@ export const ArticleDetail = () => {
 
         {/* Not found */}
         {!loading && !error && notFound && (
-          <div className="bg-white rounded-2xl p-10 shadow-sm border border-gray-100 text-center">
+          <div className="bg-white rounded-2xl p-10 shadow-sm border border-soft-border text-center">
             <FileQuestion className="w-10 h-10 text-secondary-text mx-auto mb-3" aria-hidden="true" />
             <h1 className="font-serif text-2xl font-bold text-primary-text mb-2">Article not found</h1>
             <p className="text-secondary-text mb-6">
@@ -271,14 +271,14 @@ export const ArticleDetail = () => {
         {!loading && !error && article && (
           <article>
             <header className="mb-8">
-              <span className={`inline-block text-xs font-medium px-2.5 py-1 rounded-full mb-4 ${categoryStyle[article.category] || 'bg-gray-100 text-gray-700'}`}>
+              <span className={`inline-block text-xs font-medium px-2.5 py-1 rounded-full mb-4 ${categoryStyle[article.category] || 'bg-soft-mint text-primary-text'}`}>
                 {article.category}
               </span>
               <h1 className="font-serif text-3xl md:text-4xl font-bold text-primary-text mb-3 leading-tight">
                 {article.title}
               </h1>
               <p className="text-secondary-text text-lg mb-5">{article.excerpt}</p>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-secondary-text border-y border-gray-200 py-3">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-secondary-text border-y border-soft-border py-3">
                 <span className="inline-flex items-center gap-1.5">
                   <Building2 className="w-4 h-4" aria-hidden="true" />
                   {article.source_organization}
@@ -303,13 +303,13 @@ export const ArticleDetail = () => {
             </header>
 
             {/* Content */}
-            <div className="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-gray-100">
+            <div className="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-soft-border">
               <ArticleContent content={article.content} />
             </div>
 
             {/* Source */}
             {article.source_url && (
-              <div className="mt-6 bg-white rounded-2xl p-5 shadow-sm border border-gray-100 flex flex-wrap items-center justify-between gap-3">
+              <div className="mt-6 bg-white rounded-2xl p-5 shadow-sm border border-soft-border flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-sm text-secondary-text">Original source</p>
                   <p className="font-medium text-primary-text">{article.source_organization}</p>

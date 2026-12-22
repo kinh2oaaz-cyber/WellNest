@@ -1,5 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { Button } from '@astryxdesign/core/Button'
+import { TextInput } from '@astryxdesign/core/TextInput'
 import { supabase } from '../services/api'
 import { AuthLayout } from '../components/auth/AuthLayout'
 import { OAuthButtons } from '../components/auth/OAuthButtons'
@@ -80,51 +82,42 @@ export const SignUp = () => {
       <OAuthButtons onError={setError} />
 
       <form className="space-y-4" onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="signup-name" className="label">Name</label>
-          <input
-            id="signup-name"
-            className="input"
-            type="text"
-            autoComplete="name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Your name"
-            required
-          />
-        </div>
+        <TextInput
+          label="Name"
+          autoComplete="name"
+          value={name}
+          onChange={setName}
+          placeholder="Your name"
+          isRequired
+        />
 
-        <div>
-          <label htmlFor="signup-email" className="label">Email address</label>
-          <input
-            id="signup-email"
-            className="input"
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="name@wellnest.example"
-            required
-          />
-        </div>
+        <TextInput
+          label="Email address"
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={setEmail}
+          placeholder="name@wellnest.example"
+          isRequired
+        />
 
-        <div>
-          <label htmlFor="signup-password" className="label">Password</label>
-          <input
-            id="signup-password"
-            className="input"
-            type="password"
-            autoComplete="new-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="At least 6 characters"
-            required
-          />
-        </div>
+        <TextInput
+          label="Password"
+          type="password"
+          autoComplete="new-password"
+          value={password}
+          onChange={setPassword}
+          placeholder="At least 6 characters"
+          isRequired
+        />
 
-        <button className="btn btn-primary w-full" type="submit" disabled={loading}>
-          {loading ? 'Creating account…' : 'Create Account'}
-        </button>
+        <Button
+          label={loading ? 'Creating account…' : 'Create Account'}
+          type="submit"
+          variant="primary"
+          width="100%"
+          isLoading={loading}
+        />
 
         <p className="text-caption text-secondary-text">
           By creating an account you agree that WellNest is for general wellness education and does

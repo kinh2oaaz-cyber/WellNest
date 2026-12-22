@@ -239,16 +239,16 @@ export const Moods = () => {
       <div className="max-w-7xl mx-auto mb-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="font-serif text-3xl font-bold text-gray-900 mb-2">
+            <h1 className="font-serif text-3xl font-bold text-primary-text mb-2">
               Mood Tracker
             </h1>
-            <p className="font-serif text-gray-600">
+            <p className="font-serif text-secondary-text">
               Track your daily mood and reflect on your wellbeing journey
             </p>
           </div>
           {user && (
             <div className="text-right md:text-left">
-              <p className="font-serif text-lg text-gray-900 font-medium">
+              <p className="font-serif text-lg text-primary-text font-medium">
                 Welcome, {user}
               </p>
             </div>
@@ -263,8 +263,8 @@ export const Moods = () => {
             onClick={() => { setActiveTab('checkin'); setEditingEntryId(null) }}
             className={`px-6 py-3 rounded-xl font-medium transition-colors ${
               activeTab === 'checkin'
-                ? 'bg-green-800 text-white shadow-sm'
-                : 'bg-white text-gray-600 border border-gray-200 hover:bg-green-50'
+                ? 'bg-secondary-green text-white shadow-sm'
+                : 'bg-white text-secondary-text border border-soft-border hover:bg-background-soft'
             }`}
           >
             Daily Check-in
@@ -273,8 +273,8 @@ export const Moods = () => {
             onClick={() => setActiveTab('history')}
             className={`px-6 py-3 rounded-xl font-medium transition-colors ${
               activeTab === 'history'
-                ? 'bg-green-800 text-white shadow-sm'
-                : 'bg-white text-gray-600 border border-gray-200 hover:bg-green-50'
+                ? 'bg-secondary-green text-white shadow-sm'
+                : 'bg-white text-secondary-text border border-soft-border hover:bg-background-soft'
             }`}
           >
             Mood History
@@ -283,8 +283,8 @@ export const Moods = () => {
             onClick={() => setActiveTab('calendar')}
             className={`px-6 py-3 rounded-xl font-medium transition-colors ${
               activeTab === 'calendar'
-                ? 'bg-green-800 text-white shadow-sm'
-                : 'bg-white text-gray-600 border border-gray-200 hover:bg-green-50'
+                ? 'bg-secondary-green text-white shadow-sm'
+                : 'bg-white text-secondary-text border border-soft-border hover:bg-background-soft'
             }`}
           >
             Calendar View
@@ -293,8 +293,8 @@ export const Moods = () => {
             onClick={() => setActiveTab('trends')}
             className={`px-6 py-3 rounded-xl font-medium transition-colors ${
               activeTab === 'trends'
-                ? 'bg-green-800 text-white shadow-sm'
-                : 'bg-white text-gray-600 border border-gray-200 hover:bg-green-50'
+                ? 'bg-secondary-green text-white shadow-sm'
+                : 'bg-white text-secondary-text border border-soft-border hover:bg-background-soft'
             }`}
           >
             Mood Trends
@@ -306,7 +306,7 @@ export const Moods = () => {
       <div className="max-w-7xl mx-auto">
         {loading && (
           <div className="bg-white rounded-xl p-12 text-center shadow-sm">
-            <p className="font-serif text-gray-600">Loading...</p>
+            <p className="font-serif text-secondary-text">Loading...</p>
           </div>
         )}
 
@@ -319,14 +319,14 @@ export const Moods = () => {
         {/* Daily Check-in Tab (Create & Edit) */}
         {activeTab === 'checkin' && (
           <section className="bg-white rounded-xl p-8 shadow-sm mb-8">
-            <h2 className="font-serif text-2xl font-bold text-gray-900 mb-6">
+            <h2 className="font-serif text-2xl font-bold text-primary-text mb-6">
               {editingEntryId ? 'Edit Mood Entry' : 'Daily Mood Check-in'}
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-6">
               {editingEntryId && (
-                <div className="bg-gray-50 rounded-lg p-4 mb-6 border border-gray-200">
-                  <p className="font-serif text-sm text-gray-500 mb-2">
+                <div className="bg-background-soft rounded-lg p-4 mb-6 border border-soft-border">
+                  <p className="font-serif text-sm text-secondary-text mb-2">
                     Editing entry from {formatDate(editingDate || '')}
                   </p>
                   <button
@@ -337,7 +337,7 @@ export const Moods = () => {
                       setEditingNote('')
                       setEditingDate(null)
                     }}
-                    className="text-green-800 text-sm hover:text-green-900 underline underline-offset-2"
+                    className="text-primary-green text-sm hover:text-green-900 underline underline-offset-2"
                   >
                     Cancel editing
                   </button>
@@ -345,7 +345,7 @@ export const Moods = () => {
               )}
 
               <div className="space-y-3">
-                <label className="font-serif font-semibold text-gray-700">
+                <label className="font-serif font-semibold text-primary-text">
                   How are you feeling today?
                 </label>
                 <div className="flex flex-wrap gap-3">
@@ -376,7 +376,7 @@ export const Moods = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="block font-serif font-semibold text-gray-700">
+                <label className="block font-serif font-semibold text-primary-text">
                   Optional Note
                 </label>
                 <textarea
@@ -387,12 +387,12 @@ export const Moods = () => {
                   }}
                   rows={3}
                   placeholder={editingEntryId ? 'Edit your note...' : 'How are you feeling right now? Any thoughts?'}
-                  className="w-full rounded-lg border border-input-border focus:border-green-700 focus:ring-2 focus:ring-green-100 p-3 font-serif text-sm"
+                  className="w-full rounded-lg border border-input-border focus:border-primary-green focus:ring-2 focus:ring-soft-mint p-3 font-serif text-sm"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="block font-serif font-semibold text-gray-700">
+                <label className="block font-serif font-semibold text-primary-text">
                   Date
                 </label>
                 <input
@@ -403,7 +403,7 @@ export const Moods = () => {
                     else setEntryDate(e.target.value)
                   }}
                   max={new Date().toISOString().split('T')[0]}
-                  className="w-full rounded-lg border border-input-border focus:border-green-700 focus:ring-2 focus:ring-green-100 p-3 font-serif text-sm"
+                  className="w-full rounded-lg border border-input-border focus:border-primary-green focus:ring-2 focus:ring-soft-mint p-3 font-serif text-sm"
                 />
               </div>
 
@@ -413,7 +413,7 @@ export const Moods = () => {
                   loading ||
                   (editingEntryId ? editingMood === null || !editingDate : selectedMood === null || !entryDate)
                 }
-                className="w-full bg-green-800 text-white font-semibold py-3 rounded-xl hover:bg-green-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-secondary-green text-white font-semibold py-3 rounded-xl hover:bg-primary-green transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading
                   ? 'Saving...'
@@ -430,20 +430,20 @@ export const Moods = () => {
         {/* Mood History Tab */}
         {activeTab === 'history' && (
           <section className="bg-white rounded-xl p-8 shadow-sm mb-8">
-            <h2 className="font-serif text-2xl font-bold text-gray-900 mb-6">
+            <h2 className="font-serif text-2xl font-bold text-primary-text mb-6">
               Mood History
             </h2>
 
             {entries.length === 0 && (
               <div className="text-center py-12">
                 <div className="text-4xl mb-4">ðŸ“Š</div>
-                <h3 className="font-serif text-xl text-gray-600 mb-2">
+                <h3 className="font-serif text-xl text-secondary-text mb-2">
                   No mood entries yet
                 </h3>
-                <p className="font-serif text-gray-500 mb-6">
+                <p className="font-serif text-secondary-text mb-6">
                   Start tracking your mood with a daily check-in above.
                 </p>
-                <button onClick={() => setActiveTab('checkin')} className="bg-green-800 text-white px-6 py-2 rounded-lg hover:bg-green-900 transition-colors">
+                <button onClick={() => setActiveTab('checkin')} className="bg-secondary-green text-white px-6 py-2 rounded-lg hover:bg-primary-green transition-colors">
                   Record Your Mood
                 </button>
               </div>
@@ -453,17 +453,17 @@ export const Moods = () => {
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
                   <thead>
-                    <tr className="border-b border-gray-200 text-left">
-                      <th className="py-3 font-serif font-medium text-gray-600">Date</th>
-                      <th className="py-3 font-serif font-medium text-gray-600">Mood</th>
-                      <th className="py-3 font-serif font-medium text-gray-600">Note</th>
-                      <th className="py-3 font-serif font-medium text-gray-600 text-right">Actions</th>
+                    <tr className="border-b border-soft-border text-left">
+                      <th className="py-3 font-serif font-medium text-secondary-text">Date</th>
+                      <th className="py-3 font-serif font-medium text-secondary-text">Mood</th>
+                      <th className="py-3 font-serif font-medium text-secondary-text">Note</th>
+                      <th className="py-3 font-serif font-medium text-secondary-text text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {entries.map((entry) => (
-                      <tr key={entry.id} className="border-b border-gray-100 hover:bg-gray-50">
-                        <td className="py-3 font-serif text-gray-900">
+                      <tr key={entry.id} className="border-b border-soft-border hover:bg-background-soft">
+                        <td className="py-3 font-serif text-primary-text">
                           {formatDate(entry.entry_date)}
                         </td>
                         <td className="py-3">
@@ -477,13 +477,13 @@ export const Moods = () => {
                             )
                           })()}
                         </td>
-                        <td className="py-3 font-serif text-gray-600">
+                        <td className="py-3 font-serif text-secondary-text">
                           {entry.note || '<em>No note</em>'}
                         </td>
                         <td className="py-3 text-right">
                           <button
                             onClick={() => handleEdit(entry)}
-                            className="text-green-800 hover:text-green-900 font-medium text-sm mr-2"
+                            className="text-primary-green hover:text-green-900 font-medium text-sm mr-2"
                           >
                             Edit
                           </button>
@@ -506,26 +506,26 @@ export const Moods = () => {
         {/* Calendar View Tab */}
         {activeTab === 'calendar' && (
           <section className="bg-white rounded-xl p-8 shadow-sm mb-8">
-            <h2 className="font-serif text-2xl font-bold text-gray-900 mb-6">
+            <h2 className="font-serif text-2xl font-bold text-primary-text mb-6">
               Calendar View
             </h2>
 
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h3 className="font-serif text-xl font-bold text-gray-800">
+                <h3 className="font-serif text-xl font-bold text-primary-text">
                   {monthYearLabel}
                 </h3>
               </div>
               <div className="flex gap-2">
                 <button
                   onClick={previousMonth}
-                  className="px-4 py-2 rounded-lg border border-input-border hover:bg-green-50 text-green-800 hover:bg-green-100 transition-colors"
+                  className="px-4 py-2 rounded-lg border border-input-border hover:bg-background-soft text-primary-green hover:bg-soft-mint transition-colors"
                 >
                   Previous
                 </button>
                 <button
                   onClick={nextMonth}
-                  className="px-4 py-2 rounded-lg border border-input-border hover:bg-green-50 text-green-800 hover:bg-green-100 transition-colors"
+                  className="px-4 py-2 rounded-lg border border-input-border hover:bg-background-soft text-primary-green hover:bg-soft-mint transition-colors"
                 >
                   Next
                 </button>
@@ -534,7 +534,7 @@ export const Moods = () => {
 
             <div className="grid grid-cols-7 gap-1 text-center mb-2">
               {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
-                <div key={day} className="font-serif text-xs font-medium text-gray-500 uppercase">
+                <div key={day} className="font-serif text-xs font-medium text-secondary-text uppercase">
                   {day}
                 </div>
               ))}
@@ -554,12 +554,12 @@ export const Moods = () => {
                   calendarDate.getFullYear() === new Date().getFullYear()
 
                 const cellClass = `aspect-square flex flex-col items-center justify-center rounded-lg border transition-colors ${
-                  isToday ? 'border-green-700 bg-green-50' : 'border-gray-200'
+                  isToday ? 'border-primary-green bg-background-soft' : 'border-soft-border'
                 }`
                 const contents = (
                   <>
                     <span className={`text-sm font-medium ${
-                      isToday ? 'text-green-800 font-bold' : 'text-gray-700'
+                      isToday ? 'text-primary-green font-bold' : 'text-primary-text'
                     }`}>{day.day}</span>
                     {moodEntry && moodInfo && (
                       <span className="mt-1" aria-hidden="true">
@@ -593,7 +593,7 @@ export const Moods = () => {
             </div>
 
             <div className="mt-4">
-              <p className="font-serif text-sm text-gray-500">
+              <p className="font-serif text-sm text-secondary-text">
                 Click on a date with a mood indicator to edit that entry.
               </p>
             </div>
@@ -603,20 +603,20 @@ export const Moods = () => {
         {/* Mood Trends Tab */}
         {activeTab === 'trends' && (
           <section className="bg-white rounded-xl p-8 shadow-sm mb-8">
-            <h2 className="font-serif text-2xl font-bold text-gray-900 mb-6">
+            <h2 className="font-serif text-2xl font-bold text-primary-text mb-6">
               Mood Trends
             </h2>
 
             {entries.length === 0 && (
               <div className="text-center py-12">
                 <div className="text-4xl mb-4">ðŸ“ˆ</div>
-                <h3 className="font-serif text-xl text-gray-600 mb-2">
+                <h3 className="font-serif text-xl text-secondary-text mb-2">
                   No data yet
                 </h3>
-                <p className="font-serif text-gray-500 mb-6">
+                <p className="font-serif text-secondary-text mb-6">
                   Record some moods to see your wellness trends.
                 </p>
-                <button onClick={() => setActiveTab('checkin')} className="bg-green-800 text-white px-6 py-2 rounded-lg hover:bg-green-900 transition-colors">
+                <button onClick={() => setActiveTab('checkin')} className="bg-secondary-green text-white px-6 py-2 rounded-lg hover:bg-primary-green transition-colors">
                   Record Your Mood
                 </button>
               </div>
@@ -626,28 +626,28 @@ export const Moods = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* Weekly Trends */}
                 <div className="space-y-6">
-                  <h3 className="font-serif text-xl font-bold text-gray-800">
+                  <h3 className="font-serif text-xl font-bold text-primary-text">
                     Weekly Summary (last 7 days)
                   </h3>
                   {weeklyEntries.length === 0 ? (
-                    <div className="text-center py-6 text-gray-500">
+                    <div className="text-center py-6 text-secondary-text">
                       <p className="font-serif">No entries in the past week.</p>
                     </div>
                   ) : (
                     <div>
-                      <p className="font-serif text-sm text-gray-600 mb-3">
+                      <p className="font-serif text-sm text-secondary-text mb-3">
                         Entries: {weeklyEntries.length}
                       </p>
-                      <p className="font-serif text-sm text-gray-600 mb-4">
-                        Average mood: <span className="font-medium text-gray-900">{calculateAverage(weeklyEntries)} / 5</span>
+                      <p className="font-serif text-sm text-secondary-text mb-4">
+                        Average mood: <span className="font-medium text-primary-text">{calculateAverage(weeklyEntries)} / 5</span>
                       </p>
                       <div className="space-y-2">
                         {getDistribution(weeklyEntries).map((mood) => (
                           <div key={mood.level} className="flex items-center gap-3">
-                            <div className="w-10 text-center font-serif text-sm text-gray-600">
+                            <div className="w-10 text-center font-serif text-sm text-secondary-text">
                               {mood.label}
                             </div>
-                            <div className="flex-1 bg-gray-200 rounded-full h-4 overflow-hidden">
+                            <div className="flex-1 bg-soft-sage rounded-full h-4 overflow-hidden">
                               <div
                                 className="h-full rounded-full transition-all duration-500"
                                 style={{
@@ -656,7 +656,7 @@ export const Moods = () => {
                                 }}
                               ></div>
                             </div>
-                            <div className="w-8 text-right font-serif text-sm text-gray-600 font-mono">
+                            <div className="w-8 text-right font-serif text-sm text-secondary-text font-mono">
                               {mood.count}
                             </div>
                           </div>
@@ -668,28 +668,28 @@ export const Moods = () => {
 
                 {/* Monthly Trends */}
                 <div className="space-y-6">
-                  <h3 className="font-serif text-xl font-bold text-gray-800">
+                  <h3 className="font-serif text-xl font-bold text-primary-text">
                     Monthly Summary (last 30 days)
                   </h3>
                   {monthlyEntries.length === 0 ? (
-                    <div className="text-center py-6 text-gray-500">
+                    <div className="text-center py-6 text-secondary-text">
                       <p className="font-serif">No entries in the past month.</p>
                     </div>
                   ) : (
                     <div>
-                      <p className="font-serif text-sm text-gray-600 mb-3">
+                      <p className="font-serif text-sm text-secondary-text mb-3">
                         Entries: {monthlyEntries.length}
                       </p>
-                      <p className="font-serif text-sm text-gray-600 mb-4">
-                        Average mood: <span className="font-medium text-gray-900">{calculateAverage(monthlyEntries)} / 5</span>
+                      <p className="font-serif text-sm text-secondary-text mb-4">
+                        Average mood: <span className="font-medium text-primary-text">{calculateAverage(monthlyEntries)} / 5</span>
                       </p>
                       <div className="space-y-2">
                         {getDistribution(monthlyEntries).map((mood) => (
                           <div key={mood.level} className="flex items-center gap-3">
-                            <div className="w-10 text-center font-serif text-sm text-gray-600">
+                            <div className="w-10 text-center font-serif text-sm text-secondary-text">
                               {mood.label}
                             </div>
-                            <div className="flex-1 bg-gray-200 rounded-full h-4 overflow-hidden">
+                            <div className="flex-1 bg-soft-sage rounded-full h-4 overflow-hidden">
                               <div
                                 className="h-full rounded-full transition-all duration-500"
                                 style={{
@@ -698,7 +698,7 @@ export const Moods = () => {
                                 }}
                               ></div>
                             </div>
-                            <div className="w-8 text-right font-serif text-sm text-gray-600 font-mono">
+                            <div className="w-8 text-right font-serif text-sm text-secondary-text font-mono">
                               {mood.count}
                             </div>
                           </div>
@@ -710,23 +710,23 @@ export const Moods = () => {
 
                 {/* Overall Stats */}
                 <div className="col-span-2">
-                  <h3 className="font-serif text-xl font-bold text-gray-800 mb-4">
+                  <h3 className="font-serif text-xl font-bold text-primary-text mb-4">
                     Overall Statistics
                   </h3>
                   <div className="grid grid-cols-3 gap-4">
-                    <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-                      <p className="font-serif text-sm text-gray-500">Total Entries</p>
-                      <p className="font-serif text-2xl font-bold text-green-800">{entries.length}</p>
+                    <div className="bg-white p-6 rounded-lg shadow-sm border border-soft-border">
+                      <p className="font-serif text-sm text-secondary-text">Total Entries</p>
+                      <p className="font-serif text-2xl font-bold text-primary-green">{entries.length}</p>
                     </div>
-                    <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-                      <p className="font-serif text-sm text-gray-500">Average Mood</p>
-                      <p className="font-serif text-2xl font-bold text-green-800">
+                    <div className="bg-white p-6 rounded-lg shadow-sm border border-soft-border">
+                      <p className="font-serif text-sm text-secondary-text">Average Mood</p>
+                      <p className="font-serif text-2xl font-bold text-primary-green">
                         {calculateAverage(entries)} / 5
                       </p>
                     </div>
-                    <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-                      <p className="font-serif text-sm text-gray-500">Date Range</p>
-                      <p className="font-serif text-sm font-mono text-gray-600">
+                    <div className="bg-white p-6 rounded-lg shadow-sm border border-soft-border">
+                      <p className="font-serif text-sm text-secondary-text">Date Range</p>
+                      <p className="font-serif text-sm font-mono text-secondary-text">
                         {formatDate(entries[0].entry_date)} – {formatDate(entries[entries.length - 1].entry_date)}
                       </p>
                     </div>

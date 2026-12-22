@@ -1,5 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { Button } from '@astryxdesign/core/Button'
+import { TextInput } from '@astryxdesign/core/TextInput'
 import { supabase } from '../services/api'
 import { AuthLayout } from '../components/auth/AuthLayout'
 
@@ -52,24 +54,23 @@ export const ForgotPassword = () => {
         </div>
       ) : (
         <form className="space-y-4" onSubmit={handleSubmit}>
-          <div>
-            <label htmlFor="reset-email" className="label">
-              Email address
-            </label>
-            <input
-              id="reset-email"
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              placeholder="name@wellnest.example"
-              className="input"
-            />
-          </div>
-          <button type="submit" disabled={loading || !email.trim()} className="btn btn-primary w-full">
-            {loading ? 'Sending…' : 'Send reset link'}
-          </button>
+          <TextInput
+            label="Email address"
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={setEmail}
+            placeholder="name@wellnest.example"
+            isRequired
+          />
+          <Button
+            label={loading ? 'Sending…' : 'Send reset link'}
+            type="submit"
+            variant="primary"
+            width="100%"
+            isLoading={loading}
+            isDisabled={!email.trim()}
+          />
         </form>
       )}
     </AuthLayout>

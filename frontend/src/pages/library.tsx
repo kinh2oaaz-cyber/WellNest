@@ -35,7 +35,7 @@ const PAGE_SIZE = 9
 const categoryStyle: Record<string, string> = {
   'General Health': 'bg-soft-sage text-primary-green',
   Nutrition: 'bg-soft-mint text-primary-green',
-  Sleep: 'bg-green-100 text-green-800',
+  Sleep: 'bg-soft-mint text-primary-green',
   'Physical Wellbeing': 'bg-[#E1EFE5] text-primary-green',
   'Mental Wellbeing': 'bg-soft-sage text-primary-green',
   'Preventive Care': 'bg-[#EAF3EC] text-primary-green',
@@ -203,7 +203,7 @@ export const HealthLibrary = () => {
                   <button
                     type="button"
                     onClick={clearSearch}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-secondary-text hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-secondary-text hover:bg-soft-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
                     aria-label="Clear search"
                   >
                     <X className="w-4 h-4" aria-hidden="true" />
@@ -229,7 +229,7 @@ export const HealthLibrary = () => {
               className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green focus-visible:ring-offset-2 ${
                 selectedCategory === null
                   ? 'bg-primary-green text-white border-primary-green'
-                  : 'bg-white text-primary-text border-gray-200 hover:border-soft-sage hover:bg-soft-sage/10'
+                  : 'bg-white text-primary-text border-soft-border hover:border-soft-sage hover:bg-soft-sage/10'
               }`}
             >
               All articles
@@ -242,7 +242,7 @@ export const HealthLibrary = () => {
                 className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green focus-visible:ring-offset-2 ${
                   selectedCategory === c.name
                     ? 'bg-primary-green text-white border-primary-green'
-                    : 'bg-white text-primary-text border-gray-200 hover:border-soft-sage hover:bg-soft-sage/10'
+                    : 'bg-white text-primary-text border-soft-border hover:border-soft-sage hover:bg-soft-sage/10'
                 }`}
               >
                 {c.name}
@@ -281,12 +281,12 @@ export const HealthLibrary = () => {
           {loading && (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy="true" aria-live="polite">
               {[0, 1, 2].map((i) => (
-                <div key={i} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 animate-pulse">
-                  <div className="h-5 bg-gray-100 rounded w-1/3 mb-4" />
-                  <div className="h-6 bg-gray-100 rounded w-3/4 mb-3" />
-                  <div className="h-4 bg-gray-100 rounded w-full mb-2" />
-                  <div className="h-4 bg-gray-100 rounded w-5/6 mb-6" />
-                  <div className="h-10 bg-gray-100 rounded w-1/2" />
+                <div key={i} className="bg-white rounded-2xl p-6 shadow-sm border border-soft-border animate-pulse">
+                  <div className="h-5 bg-soft-mint rounded w-1/3 mb-4" />
+                  <div className="h-6 bg-soft-mint rounded w-3/4 mb-3" />
+                  <div className="h-4 bg-soft-mint rounded w-full mb-2" />
+                  <div className="h-4 bg-soft-mint rounded w-5/6 mb-6" />
+                  <div className="h-10 bg-soft-mint rounded w-1/2" />
                 </div>
               ))}
               <span className="sr-only">Loading articles…</span>
@@ -310,7 +310,7 @@ export const HealthLibrary = () => {
 
           {/* Empty (no articles at all) */}
           {!loading && !error && articles.length === 0 && !hasFilters && (
-            <div className="bg-white rounded-2xl p-10 shadow-sm border border-gray-100 text-center">
+            <div className="bg-white rounded-2xl p-10 shadow-sm border border-soft-border text-center">
               <BookOpen className="w-10 h-10 text-secondary-text mx-auto mb-3" aria-hidden="true" />
               <h3 className="font-serif text-xl font-bold text-primary-text mb-2">No articles yet</h3>
               <p className="text-secondary-text">The library is empty right now. Please check back soon.</p>
@@ -319,7 +319,7 @@ export const HealthLibrary = () => {
 
           {/* No results */}
           {!loading && !error && articles.length === 0 && hasFilters && (
-            <div className="bg-white rounded-2xl p-10 shadow-sm border border-gray-100 text-center">
+            <div className="bg-white rounded-2xl p-10 shadow-sm border border-soft-border text-center">
               <Search className="w-10 h-10 text-secondary-text mx-auto mb-3" aria-hidden="true" />
               <h3 className="font-serif text-xl font-bold text-primary-text mb-2">No articles found</h3>
               <p className="text-secondary-text mb-5">
@@ -330,7 +330,7 @@ export const HealthLibrary = () => {
                   clearSearch()
                   setSelectedCategory(null)
                 }}
-                className="inline-flex items-center gap-2 bg-white border border-gray-200 text-primary-text px-5 py-2.5 rounded-xl font-medium hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
+                className="inline-flex items-center gap-2 bg-white border border-soft-border text-primary-text px-5 py-2.5 rounded-xl font-medium hover:bg-background-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
               >
                 Clear search and filters
               </button>
@@ -352,7 +352,7 @@ export const HealthLibrary = () => {
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page <= 1}
-                className="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-white border border-gray-200 text-primary-text font-medium disabled:opacity-40 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
+                className="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-white border border-soft-border text-primary-text font-medium disabled:opacity-40 hover:bg-background-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
               >
                 <ChevronLeft className="w-4 h-4" aria-hidden="true" /> Previous
               </button>
@@ -362,7 +362,7 @@ export const HealthLibrary = () => {
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page >= totalPages}
-                className="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-white border border-gray-200 text-primary-text font-medium disabled:opacity-40 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
+                className="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-white border border-soft-border text-primary-text font-medium disabled:opacity-40 hover:bg-background-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
               >
                 Next <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -394,12 +394,12 @@ function ArticleCardView({ article, featured = false }: { article: ArticleCard; 
 
   return (
     <article
-      className={`bg-white rounded-2xl shadow-sm border border-gray-100 flex flex-col p-6 ${
+      className={`bg-white rounded-2xl shadow-sm border border-soft-border flex flex-col p-6 ${
         featured ? 'md:p-7' : ''
       }`}
     >
       <div className="flex items-center justify-between gap-3 mb-4">
-        <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${categoryStyle[article.category] || 'bg-gray-100 text-gray-700'}`}>
+        <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${categoryStyle[article.category] || 'bg-soft-mint text-primary-text'}`}>
           {article.category}
         </span>
         <span className="inline-flex items-center gap-1 text-xs text-secondary-text">

@@ -244,7 +244,7 @@ export const Analytics = () => {
               className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green focus-visible:ring-offset-2 ${
                 range === r.key
                   ? 'bg-primary-green text-white border-primary-green'
-                  : 'bg-white text-primary-text border-gray-200 hover:border-soft-sage hover:bg-soft-sage/10'
+                  : 'bg-white text-primary-text border-soft-border hover:border-soft-sage hover:bg-soft-sage/10'
               }`}
             >
               {r.label}
@@ -271,9 +271,9 @@ export const Analytics = () => {
         {loading && !error && (
           <div aria-busy="true" aria-live="polite" className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 animate-pulse">
-                <div className="h-4 bg-gray-100 rounded w-1/3 mb-4" />
-                <div className="h-8 bg-gray-100 rounded w-1/2" />
+              <div key={i} className="bg-white rounded-2xl p-6 shadow-sm border border-soft-border animate-pulse">
+                <div className="h-4 bg-soft-mint rounded w-1/3 mb-4" />
+                <div className="h-8 bg-soft-mint rounded w-1/2" />
               </div>
             ))}
             <span className="sr-only">Loading analytics…</span>
@@ -289,9 +289,9 @@ export const Analytics = () => {
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <StatCard icon={Smile} label="Mood entries" value={String(summary.overview.mood_entries)} hint="Recorded in this period" tone="bg-soft-mint text-primary-green" />
-                <StatCard icon={Heart} label="Habits tracked" value={String(summary.overview.active_habits)} hint="Currently active" tone="bg-soft-sage/60 text-green-800" />
+                <StatCard icon={Heart} label="Habits tracked" value={String(summary.overview.active_habits)} hint="Currently active" tone="bg-soft-sage/60 text-primary-green" />
                 <StatCard icon={TrendingUp} label="Habit completion" value={pctLabel(summary.overview.habit_completion_rate_percent)} hint={`${summary.habits.completed} of ${summary.habits.expected} expected opportunities`} tone="bg-soft-sage/25 text-primary-green" />
-                <StatCard icon={CalendarDays} label="Days with mood check-ins" value={String(summary.overview.days_with_mood)} hint={summary.range.days ? `Out of ${summary.range.days} days` : 'All recorded days'} tone="bg-green-100 text-green-800" />
+                <StatCard icon={CalendarDays} label="Days with mood check-ins" value={String(summary.overview.days_with_mood)} hint={summary.range.days ? `Out of ${summary.range.days} days` : 'All recorded days'} tone="bg-soft-mint text-primary-green" />
               </div>
             </section>
 
@@ -329,7 +329,7 @@ export const Analytics = () => {
                 <EmptyState icon={Smile} title="No mood check-ins in this period" text="Record your mood in the Mood Tracker and it will appear here." />
               ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  <div className="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-gray-100">
+                  <div className="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-soft-border">
                     <h3 className="font-serif text-lg font-bold text-primary-text mb-1">Mood over time</h3>
                     <p className="text-xs text-secondary-text mb-4">
                       {summary.range.trend_granularity === 'daily' ? 'Daily average' : 'Weekly average'} of your recorded mood (1 = very sad, 5 = very happy). Gaps mean no check-in.
@@ -353,7 +353,7 @@ export const Analytics = () => {
                     </div>
                   </div>
 
-                  <div className="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-gray-100">
+                  <div className="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-soft-border">
                     <h3 className="font-serif text-lg font-bold text-primary-text mb-1">Mood distribution</h3>
                     <p className="text-xs text-secondary-text mb-4">
                       How often each mood level was recorded in this period.
@@ -395,7 +395,7 @@ export const Analytics = () => {
                 <EmptyState icon={Heart} title="No active habits" text="Create a habit in Healthy Habits and its progress will appear here." />
               ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  <div className="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-gray-100">
+                  <div className="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-soft-border">
                     <h3 className="font-serif text-lg font-bold text-primary-text mb-1">Completion by habit</h3>
                     <p className="text-xs text-secondary-text mb-4">
                       Completed opportunities compared with expected opportunities, respecting each habit's daily or weekly frequency.
@@ -409,7 +409,7 @@ export const Analytics = () => {
                               {h.completed}/{h.expected} · {pctLabel(h.completion_rate_percent)}
                             </span>
                           </div>
-                          <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden" aria-hidden="true">
+                          <div className="w-full bg-soft-mint rounded-full h-2 overflow-hidden" aria-hidden="true">
                             <div
                               className="h-full bg-primary-green rounded-full"
                               style={{ width: `${Math.min(100, h.completion_rate_percent ?? 0)}%` }}
@@ -426,7 +426,7 @@ export const Analytics = () => {
                     </ul>
                   </div>
 
-                  <div className="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-gray-100">
+                  <div className="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-soft-border">
                     <h3 className="font-serif text-lg font-bold text-primary-text mb-1">Completed habits over time</h3>
                     <p className="text-xs text-secondary-text mb-4">
                       Number of habit completions recorded per {summary.range.trend_granularity === 'daily' ? 'day' : 'week'}.
@@ -469,7 +469,7 @@ export const Analytics = () => {
               <h2 id="activity-heading" className="font-serif text-2xl font-bold text-primary-text mb-4">
                 Activity history
               </h2>
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+              <div className="bg-white rounded-2xl shadow-sm border border-soft-border overflow-hidden">
                 {activityLoading && (
                   <p className="p-6 text-secondary-text text-sm flex items-center gap-2" aria-busy="true">
                     <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> Loading activity…
@@ -484,7 +484,7 @@ export const Analytics = () => {
                   </p>
                 )}
                 {!activityLoading && !activityError && activity && activity.items.length > 0 && (
-                  <ul className="divide-y divide-gray-100">
+                  <ul className="divide-y divide-soft-border">
                     {activity.items.map((item) => (
                       <li key={`${item.kind}-${item.id}`} className="flex items-start gap-3 px-5 py-4">
                         <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${item.kind === 'mood' ? 'bg-soft-mint text-primary-green' : 'bg-soft-sage text-primary-green'}`} aria-hidden="true">
@@ -505,11 +505,11 @@ export const Analytics = () => {
                 )}
 
                 {activity && activity.total_pages > 1 && (
-                  <nav aria-label="Activity pages" className="flex items-center justify-between gap-3 px-5 py-3 border-t border-gray-100">
+                  <nav aria-label="Activity pages" className="flex items-center justify-between gap-3 px-5 py-3 border-t border-soft-border">
                     <button
                       onClick={() => setActivityPage((p) => Math.max(1, p - 1))}
                       disabled={activityPage <= 1}
-                      className="inline-flex items-center gap-1 text-sm px-3 py-2 rounded-lg border border-gray-200 text-primary-text disabled:opacity-40 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
+                      className="inline-flex items-center gap-1 text-sm px-3 py-2 rounded-lg border border-soft-border text-primary-text disabled:opacity-40 hover:bg-background-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
                     >
                       <ChevronLeft className="w-4 h-4" aria-hidden="true" /> Previous
                     </button>
@@ -519,7 +519,7 @@ export const Analytics = () => {
                     <button
                       onClick={() => setActivityPage((p) => Math.min(activity.total_pages, p + 1))}
                       disabled={activityPage >= activity.total_pages}
-                      className="inline-flex items-center gap-1 text-sm px-3 py-2 rounded-lg border border-gray-200 text-primary-text disabled:opacity-40 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
+                      className="inline-flex items-center gap-1 text-sm px-3 py-2 rounded-lg border border-soft-border text-primary-text disabled:opacity-40 hover:bg-background-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
                     >
                       Next <ChevronRight className="w-4 h-4" aria-hidden="true" />
                     </button>
@@ -552,7 +552,7 @@ function StatCard({
   tone: string
 }) {
   return (
-    <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+    <div className="bg-white rounded-2xl p-5 shadow-sm border border-soft-border">
       <div className="flex items-center gap-2 mb-3">
         <span className={`w-9 h-9 rounded-xl flex items-center justify-center ${tone}`} aria-hidden="true">
           <Icon className="w-4 h-4" />
@@ -575,7 +575,7 @@ function EmptyState({
   text: string
 }) {
   return (
-    <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 text-center">
+    <div className="bg-white rounded-2xl p-8 shadow-sm border border-soft-border text-center">
       <Icon className="w-9 h-9 text-secondary-text mx-auto mb-3" aria-hidden="true" />
       <h3 className="font-serif text-lg font-bold text-primary-text mb-1">{title}</h3>
       <p className="text-secondary-text text-sm">{text}</p>

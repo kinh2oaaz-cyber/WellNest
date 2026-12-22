@@ -362,7 +362,7 @@ export const AIAssistant = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-6">
           {/* History sidebar (desktop) */}
-          <aside className="hidden lg:flex flex-col bg-white rounded-2xl shadow-sm border border-gray-100 p-4 max-h-[70vh]">
+          <aside className="hidden lg:flex flex-col bg-white rounded-2xl shadow-sm border border-soft-border p-4 max-h-[70vh]">
             <HistoryPanel
               conversations={conversations}
               activeId={activeId}
@@ -375,8 +375,8 @@ export const AIAssistant = () => {
           </aside>
 
           {/* Chat panel */}
-          <section className="bg-white rounded-2xl shadow-sm border border-gray-100 flex flex-col min-h-[70vh]" aria-label="WellNest AI chat">
-            <div className="border-b border-gray-100 px-5 py-3 flex items-center justify-between gap-3">
+          <section className="bg-white rounded-2xl shadow-sm border border-soft-border flex flex-col min-h-[70vh]" aria-label="WellNest AI chat">
+            <div className="border-b border-soft-border px-5 py-3 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-primary-text font-medium">
                 <MessageSquare className="w-4 h-4 text-primary-green" aria-hidden="true" />
                 {activeId ? conversations.find((c) => c.id === activeId)?.title || 'Conversation' : 'New conversation'}
@@ -384,13 +384,13 @@ export const AIAssistant = () => {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setHistoryOpen(true)}
-                  className="lg:hidden inline-flex items-center gap-1.5 text-sm px-3 py-2 rounded-lg border border-gray-200 text-secondary-text hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
+                  className="lg:hidden inline-flex items-center gap-1.5 text-sm px-3 py-2 rounded-lg border border-soft-border text-secondary-text hover:bg-background-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
                 >
                   <History className="w-4 h-4" aria-hidden="true" /> History
                 </button>
                 <button
                   onClick={newConversation}
-                  className="inline-flex items-center gap-1.5 text-sm px-3 py-2 rounded-lg border border-gray-200 text-secondary-text hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
+                  className="inline-flex items-center gap-1.5 text-sm px-3 py-2 rounded-lg border border-soft-border text-secondary-text hover:bg-background-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
                 >
                   <Plus className="w-4 h-4" aria-hidden="true" /> New
                 </button>
@@ -422,7 +422,7 @@ export const AIAssistant = () => {
                         key={s}
                         onClick={() => sendMessage(s)}
                         disabled={sending}
-                        className="text-sm text-left px-3.5 py-2 rounded-xl border border-gray-200 bg-white hover:border-soft-sage hover:bg-soft-sage/10 transition-colors disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
+                        className="text-sm text-left px-3.5 py-2 rounded-xl border border-soft-border bg-white hover:border-soft-sage hover:bg-soft-sage/10 transition-colors disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
                       >
                         {s}
                       </button>
@@ -443,7 +443,7 @@ export const AIAssistant = () => {
                       className={`rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                         m.role === 'user'
                           ? 'bg-primary-green text-white rounded-br-md'
-                          : 'bg-background-soft text-primary-text rounded-bl-md border border-gray-100'
+                          : 'bg-background-soft text-primary-text rounded-bl-md border border-soft-border'
                       }`}
                     >
                       <MessageBody content={m.content} />
@@ -477,8 +477,8 @@ export const AIAssistant = () => {
                     </div>
                   </div>
                   {m.role === 'user' && (
-                    <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0" aria-hidden="true">
-                      <User className="w-4 h-4 text-gray-500" />
+                    <div className="w-8 h-8 rounded-full bg-soft-mint flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                      <User className="w-4 h-4 text-secondary-text" />
                     </div>
                   )}
                 </div>
@@ -518,7 +518,7 @@ export const AIAssistant = () => {
             </div>
 
             {/* Composer */}
-            <form onSubmit={onSubmit} className="border-t border-gray-100 p-4">
+            <form onSubmit={onSubmit} className="border-t border-soft-border p-4">
               <label htmlFor="ai-input" className="sr-only">
                 Message WellNest AI
               </label>
@@ -571,7 +571,7 @@ export const AIAssistant = () => {
               <h2 className="font-serif text-lg font-bold text-primary-text">History</h2>
               <button
                 onClick={() => setHistoryOpen(false)}
-                className="p-2 rounded-lg hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
+                className="p-2 rounded-lg hover:bg-soft-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
                 aria-label="Close history"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -630,7 +630,7 @@ function HistoryPanel({
           <div
             key={c.id}
             className={`group flex items-center gap-2 rounded-xl px-2.5 py-2 ${
-              activeId === c.id ? 'bg-soft-sage/20' : 'hover:bg-gray-50'
+              activeId === c.id ? 'bg-soft-sage/20' : 'hover:bg-background-soft'
             }`}
           >
             <button
