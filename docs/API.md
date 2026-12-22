@@ -48,15 +48,21 @@ The browser uses only the Supabase **publishable** key. Never send a secret/serv
 | GET | `/ai/conversations/{id}` | required | Own conversation with messages |
 | DELETE | `/ai/conversations/{id}` | required | Delete own conversation and messages |
 | DELETE | `/ai/conversations` | required | Clear all own history |
-| GET | `/analytics/summary` | required | `range=7d\|30d\|90d\|all` aggregates |
+| GET | `/analytics/summary` | required | `range=7d\|30d\|90d\|all` aggregates plus plain-language `insights` |
 | GET | `/analytics/activity` | required | Paginated activity (`range`, `page`, `page_size`) |
+| GET | `/wellness/guidance` | required | Preventive wellness suggestions with reasons and article links |
+| GET | `/wellness/goals` | required | List the user's saved wellness goals |
+| POST | `/wellness/goals` | required | Save a suggestion as a goal (`code`, `title`, `detail`) |
+| PATCH/PUT | `/wellness/goals/{id}` | required | Update goal status (`active`, `completed`, `dismissed`) |
+| DELETE | `/wellness/goals/{id}` | required | Delete a goal |
 
 ## Conventions
 
 - **Ownership:** all personal data is scoped to the authenticated user. Other users' resources return `404` (not `403`) so their existence is not revealed.
 - **Validation errors:** `422` for schema/type problems, `400` for invalid values, `401` when unauthenticated, `403` only from the database layer, `404` for missing/unowned resources, `429` for rate limits, `502/503` for AI provider failures.
 - **AI responses:** `{conversation_id, title, user_message, assistant_message, references[], safety}`. `references` come only from real retrieved published articles.
-- **Charts/analytics:** UTC calendar dates, matching stored midnight-normalized dates.
+- **Charts/analytics:** UTC calendar dates, matching stored midnight-normalized dates. `insights` are simple summaries of recorded activity (`insights_note` clarifies they are not clinical interpretations).
+- **Wellness guidance:** suggestions are deterministic rules over the user's own records and state a reason. They are general education, not a medical assessment.
 
 ## Examples
 

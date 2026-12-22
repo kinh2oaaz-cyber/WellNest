@@ -10,6 +10,7 @@ import {
   RotateCcw,
   Smile,
   Sparkles,
+  Target,
   Wind,
 } from 'lucide-react'
 import { apiFetch } from '../services/api'
@@ -18,6 +19,23 @@ type DashboardStats = {
   active_habits: number
   habits_completed_today: number
   habits_remaining_today: number
+}
+
+type Suggestion = {
+  code: string
+  title: string
+  detail: string
+  why: string
+  state: string
+  articles: { slug: string; title: string }[]
+}
+
+type WellnessGoal = {
+  id: number
+  code: string
+  title: string
+  detail: string | null
+  status: 'active' | 'completed' | 'dismissed'
 }
 
 const SHORTCUTS = [
@@ -59,6 +77,68 @@ export const Dashboard = () => {
   useEffect(() => {
     load()
   }, [load])
+
+  // ---- Wellness plan (guidance + personal goals) ----
+  const [suggestions, setSuggestions] = useState<Suggestion[]>([])
+  const [goals, setGoals] = useState<WellnessGoal[]>([])
+  const [planLoading, setPlanLoading] = useState(true)
+  const [planError, setPlanError] = useState<string | null>(null)
+
+  const loadPlan = useCallback(async () => {
+    setPlanLoading(true)
+    setPlanError(null)
+    try {
+      const [guidanceRes, goalsRes] = await Promise.all([
+        apiFetch('/api/v1/wellness/guidance'),
+        apiFetch('/api/v1/wellness/goals'),
+      ])
+      if (!guidanceRes.ok || !goalsRes.ok) throw new Error('request failed')
+      setSuggestions((await guidanceRes.json()).suggestions ?? [])
+      setGoals((await goalsRes.json()).goals ?? [])
+    } catch {
+      setPlanError('We could not load your wellness plan right now.')
+    } finally {
+      setPlanLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    loadPlan()
+  }, [loadPlan])
+
+  const saveSuggestion = async (suggestion: Suggestion) => {
+    const res = await apiFetch('/api/v1/wellness/goals', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: suggestion.code, title: suggestion.title, detail: suggestion.detail }),
+    })
+    if (res.ok) loadPlan()
+  }
+
+  const dismissSuggestion = async (suggestion: Suggestion) => {
+    const res = await apiFetch('/api/v1/wellness/goals', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: suggestion.code, title: suggestion.title, detail: suggestion.detail }),
+    })
+    if (!res.ok) return
+    const goal = await res.json()
+    await apiFetch(`/api/v1/wellness/goals/${goal.id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: 'dismissed' }),
+    })
+    loadPlan()
+  }
+
+  const updateGoalStatus = async (goal: WellnessGoal, status: 'completed' | 'dismissed') => {
+    const res = await apiFetch(`/api/v1/wellness/goals/${goal.id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status }),
+    })
+    if (res.ok) loadPlan()
+  }
 
   return (
     <main className="min-h-screen">
@@ -121,6 +201,105 @@ export const Dashboard = () => {
               <CheckCircle2 className="h-4 w-4 text-primary-green" aria-hidden="true" />
               No habits yet - <Link to="/habits" className="link">create your first habit</Link> when you are ready.
             </p>
+          )}
+        </section>
+
+        {/* Wellness plan - suggestions and personal goals */}
+        <section aria-labelledby="plan-heading" className="mb-10">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <h2 id="plan-heading" className="section-title">
+              Your wellness plan
+            </h2>
+            <button type="button" onClick={loadPlan} className="btn btn-ghost">
+              <RotateCcw className="h-4 w-4" aria-hidden="true" /> Refresh
+            </button>
+          </div>
+
+          {planLoading && (
+            <p className="body-text" aria-busy="true">
+              Loading suggestions…
+            </p>
+          )}
+
+          {!planLoading && planError && (
+            <div className="card card-pad" role="alert">
+              <p className="body-text mb-3">{planError}</p>
+              <button type="button" onClick={loadPlan} className="btn btn-secondary">
+                Try again
+              </button>
+            </div>
+          )}
+
+          {!planLoading && !planError && (
+            <>
+              {suggestions.filter((s) => s.state === 'new').length === 0 &&
+                goals.filter((g) => g.status === 'active').length === 0 && (
+                  <p className="body-text">
+                    Nothing needs your attention right now. Keep recording your mood and habits,
+                    and check back later.
+                  </p>
+                )}
+
+              <div className="grid gap-4 md:grid-cols-2">
+                {suggestions
+                  .filter((s) => s.state === 'new')
+                  .map((suggestion) => (
+                    <article key={suggestion.code} className="card card-pad flex flex-col">
+                      <h3 className="mb-1 text-body font-semibold text-primary-text">{suggestion.title}</h3>
+                      <p className="mb-3 text-body-sm text-secondary-text">{suggestion.detail}</p>
+                      <p className="mb-3 flex items-start gap-1.5 text-caption text-secondary-text">
+                        <Sparkles className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-primary-green" aria-hidden="true" />
+                        <span>
+                          <span className="font-medium text-primary-text">Why this suggestion: </span>
+                          {suggestion.why}
+                        </span>
+                      </p>
+                      {suggestion.articles.length > 0 && (
+                        <div className="mb-4 flex flex-wrap gap-1.5">
+                          {suggestion.articles.map((article) => (
+                            <Link key={article.slug} to={`/library/${article.slug}`} className="badge badge-neutral hover:underline">
+                              {article.title}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                      <div className="mt-auto flex flex-wrap gap-2">
+                        <button type="button" onClick={() => saveSuggestion(suggestion)} className="btn btn-primary">
+                          Save goal
+                        </button>
+                        <button type="button" onClick={() => dismissSuggestion(suggestion)} className="btn btn-ghost">
+                          Dismiss
+                        </button>
+                      </div>
+                    </article>
+                  ))}
+              </div>
+
+              {goals.filter((g) => g.status === 'active').length > 0 && (
+                <div className="mt-6">
+                  <h3 className="mb-3 flex items-center gap-2 text-body font-semibold text-primary-text">
+                    <Target className="h-4 w-4 text-primary-green" aria-hidden="true" /> Saved goals
+                  </h3>
+                  <ul className="space-y-2">
+                    {goals
+                      .filter((g) => g.status === 'active')
+                      .map((goal) => (
+                        <li key={goal.id} className="card flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between">
+                          <span className="text-body-sm font-medium text-primary-text">{goal.title}</span>
+                          <span className="flex gap-2">
+                            <button type="button" onClick={() => updateGoalStatus(goal, 'completed')} className="btn btn-secondary">
+                              Mark complete
+                            </button>
+                            <button type="button" onClick={() => updateGoalStatus(goal, 'dismissed')} className="btn btn-ghost">
+                              Remove
+                            </button>
+                          </span>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              )}
+            </>
           )}
         </section>
 

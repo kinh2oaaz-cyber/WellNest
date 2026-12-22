@@ -54,7 +54,8 @@ A legacy **FastAPI** backend remains in `backend/` for local development and as 
 - **Self-Care Center** - guided breathing (reduced-motion support), mindfulness, relaxation and stress-management activities.
 - **Health Library** - 9 searchable, categorized articles with source attribution and medical disclaimers.
 - **WellNest AI** - educational wellness assistant with medical safety guardrails, emergency/crisis handling and Health Library grounding.
-- **Progress Analytics** - mood and habit summaries, charts, time filters and paginated activity history.
+- **Progress Analytics** - mood and habit summaries with charts, time filters, paginated activity history and plain-language insights.
+- **Preventive wellness plan** - suggestions derived from your own records (each with a "why this suggestion" explanation), saveable or dismissible personal goals, and goal tracking.
 
 ## Tech Stack
 

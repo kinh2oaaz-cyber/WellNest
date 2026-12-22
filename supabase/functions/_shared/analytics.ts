@@ -181,7 +181,36 @@ export async function summary(auth: AuthContext, rangeKey: RangeKey): Promise<Re
     granularity
   ).map((p) => ({ bucket_start: p.bucket_start, label: p.label, completed: p.entries }))
 
+  // Plain summaries of recorded activity - never clinical interpretations.
+  const insights: { kind: string; text: string }[] = []
+  if (moodTotal === 0) {
+    insights.push({ kind: 'recorded', text: 'No mood check-ins recorded in this period yet.' })
+  } else {
+    insights.push({
+      kind: 'recorded',
+      text: days
+        ? `You recorded ${moodTotal} mood check-in${moodTotal === 1 ? '' : 's'} on ${byDay.size} of ${days} days.`
+        : `You recorded ${moodTotal} mood check-ins on ${byDay.size} days.`,
+    })
+    if (averageMood !== null) {
+      insights.push({ kind: 'recorded', text: `Your average recorded mood is ${averageMood} out of 5.` })
+    }
+  }
+  if (habits.length === 0) {
+    insights.push({ kind: 'recorded', text: 'You have no active habits in this period.' })
+  } else if (totalExpected > 0) {
+    insights.push({
+      kind: 'recorded',
+      text: `You completed ${totalCompleted} of ${totalExpected} expected habit opportunities (${pct(totalCompleted, totalExpected)}%).`,
+    })
+  }
+  if (mostActive) {
+    insights.push({ kind: 'recorded', text: `Most habit completions were recorded on ${mostActive}.` })
+  }
+
   return json({
+    insights,
+    insights_note: 'These are simple summaries of your recorded activity, not clinical interpretations.',
     range: {
       key: rangeKey,
       start_date: start,

@@ -52,6 +52,8 @@ type HabitAnalytics = {
 }
 
 type Summary = {
+  insights: { kind: string; text: string }[]
+  insights_note: string
   range: {
     key: RangeKey
     start_date: string | null
@@ -292,6 +294,24 @@ export const Analytics = () => {
                 <StatCard icon={CalendarDays} label="Days with mood check-ins" value={String(summary.overview.days_with_mood)} hint={summary.range.days ? `Out of ${summary.range.days} days` : 'All recorded days'} tone="bg-green-100 text-green-800" />
               </div>
             </section>
+
+            {/* Insights - plain summaries of recorded activity */}
+            {summary.insights?.length > 0 && (
+              <section aria-labelledby="insights-heading" className="mb-10">
+                <h2 id="insights-heading" className="section-title mb-1">
+                  Insights
+                </h2>
+                <p className="caption mb-4">{summary.insights_note}</p>
+                <ul className="grid gap-3 sm:grid-cols-2">
+                  {summary.insights.map((insight) => (
+                    <li key={insight.text} className="card card-pad flex items-start gap-3">
+                      <Sparkles className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary-green" aria-hidden="true" />
+                      <span className="text-body-sm text-primary-text">{insight.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             {/* Mood analytics */}
             <section aria-labelledby="mood-heading" className="mb-10">

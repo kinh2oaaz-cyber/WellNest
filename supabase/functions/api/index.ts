@@ -36,6 +36,7 @@ import {
   listConversations,
 } from '../_shared/ai.ts'
 import { activityHistory, RANGE_KEYS, RangeKey, summary } from '../_shared/analytics.ts'
+import { deleteGoal, guidance, listGoals, saveGoal, updateGoal } from '../_shared/wellness.ts'
 
 const intParam = (value: string | null): number => (value === null ? NaN : Number(value))
 
@@ -173,6 +174,17 @@ async function handle(req: Request): Promise<Response> {
     const id = Number(conversationMatch[1])
     if (method === 'GET') return await getConversation(auth, id)
     if (method === 'DELETE') return await deleteConversation(auth, id)
+  }
+
+  // ---------------------------- Wellness guidance ------------------------
+  if (method === 'GET' && path === '/wellness/guidance') return await guidance(auth)
+  if (method === 'GET' && path === '/wellness/goals') return await listGoals(auth)
+  if (method === 'POST' && path === '/wellness/goals') return await saveGoal(auth, await readBody(req))
+  const goalMatch = /^\/wellness\/goals\/(\d+)$/.exec(path)
+  if (goalMatch) {
+    const id = Number(goalMatch[1])
+    if (method === 'PATCH' || method === 'PUT') return await updateGoal(auth, id, await readBody(req))
+    if (method === 'DELETE') return await deleteGoal(auth, id)
   }
 
   // ---------------------------- Analytics --------------------------------
