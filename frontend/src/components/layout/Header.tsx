@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { ChevronDown, Leaf, LogOut, Menu, Search, X } from 'lucide-react'
 import { supabase } from '../../services/api'
+import { AppIcon } from '../common/AppIcon'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { useHaptics, useLongPress, useScrollDirection } from '../../hooks/useNavBehavior'
 import { useOpenSearch } from '../navigation/CommandPalette'
@@ -173,7 +173,7 @@ export const Header = () => {
                 className={navLinkClass}
                 onClick={() => onNavClick(item.to)}
               >
-                <item.icon className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5" aria-hidden="true" />
+                <AppIcon name={item.icon} className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5" />
                 {item.label}
               </NavLink>
             ))}
@@ -191,20 +191,20 @@ export const Header = () => {
                   aria-haspopup="true"
                   className="group inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-body-sm font-medium text-secondary-text transition-colors hover:bg-white/70 hover:text-primary-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
                 >
-                  <Leaf className="h-4 w-4 transition-transform duration-200 group-hover:-rotate-6" aria-hidden="true" />
+                  <AppIcon name="leaf" className="h-4 w-4 transition-transform duration-200 group-hover:-rotate-6" />
                   Wellness
                   {goalCount > 0 && (
                     <span className="badge badge-success !px-1.5 !py-0.5" aria-label={`${goalCount} active goals`}>
                       {goalCount}
                     </span>
                   )}
-                  <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${wellnessOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                  <AppIcon name="chevron-down" className={`h-3.5 w-3.5 transition-transform duration-200 ${wellnessOpen ? 'rotate-180' : ''}`} />
                 </button>
                 {wellnessOpen && (
                   <div role="menu" aria-label="Wellness tools" className="absolute right-0 mt-2 w-56 rounded-card border border-soft-border bg-surface-white p-2 shadow-soft animate-fade-in">
                     {WELLNESS_NAV.map((item) => (
                       <NavLink key={item.to} to={item.to} role="menuitem" className={menuItemClass} onClick={() => onNavClick(item.to)}>
-                        <item.icon className="h-4 w-4" aria-hidden="true" /> {item.label}
+                        <AppIcon name={item.icon} className="h-4 w-4" /> {item.label}
                       </NavLink>
                     ))}
                   </div>
@@ -223,7 +223,7 @@ export const Header = () => {
               className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-soft-border text-secondary-text transition-colors hover:border-primary-green hover:text-primary-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-green"
               aria-label="Search (Ctrl+K)"
             >
-              <Search className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="search" className="h-4 w-4" />
             </button>
 
             {signedIn ? (
@@ -244,7 +244,7 @@ export const Header = () => {
                       {email}
                     </p>
                     <button type="button" role="menuitem" onClick={signOut} className="flex w-full items-center gap-2 rounded-control px-3 py-2 text-body-sm text-secondary-text transition-colors hover:bg-background-soft hover:text-primary-text">
-                      <LogOut className="h-4 w-4" aria-hidden="true" /> Sign out
+                      <AppIcon name="logout" className="h-4 w-4" /> Sign out
                     </button>
                   </div>
                 )}
@@ -265,7 +265,7 @@ export const Header = () => {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
             >
-              <Menu className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="menu" className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -287,7 +287,7 @@ export const Header = () => {
             <div className="mb-5 flex items-center justify-between">
               <img src={logo} alt="WellNest" className="h-8 w-auto" width={640} height={322} />
               <button type="button" onClick={() => setMenuOpen(false)} className="rounded-full p-2 text-secondary-text hover:bg-soft-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-green" aria-label="Close navigation menu">
-                <X className="h-5 w-5" aria-hidden="true" />
+                <AppIcon name="close" className="h-5 w-5" />
               </button>
             </div>
 
@@ -296,7 +296,7 @@ export const Header = () => {
                 <p className="mb-2 px-3 text-caption font-semibold uppercase tracking-wide text-secondary-text">Your wellness</p>
                 {APP_NAV.map((item) => (
                   <NavLink key={item.to} to={item.to} className={menuItemClass}>
-                    <item.icon className="h-4 w-4" aria-hidden="true" /> {item.label}
+                    <AppIcon name={item.icon} className="h-4 w-4" /> {item.label}
                   </NavLink>
                 ))}
               </nav>
@@ -306,7 +306,7 @@ export const Header = () => {
               <p className="mb-2 px-3 text-caption font-semibold uppercase tracking-wide text-secondary-text">Discover</p>
               {[...PUBLIC_NAV, { to: '/contact', label: 'Contact', icon: PUBLIC_NAV[0].icon }].map((item) => (
                 <NavLink key={item.to} to={item.to} end={item.to === '/'} className={menuItemClass}>
-                  <item.icon className="h-4 w-4" aria-hidden="true" /> {item.label}
+                  <AppIcon name={item.icon} className="h-4 w-4" /> {item.label}
                 </NavLink>
               ))}
             </nav>
@@ -316,7 +316,7 @@ export const Header = () => {
                 <>
                   <p className="mb-2 truncate px-3 text-caption text-secondary-text">{email}</p>
                   <button type="button" onClick={signOut} className="btn btn-secondary w-full">
-                    <LogOut className="h-4 w-4" aria-hidden="true" /> Sign out
+                    <AppIcon name="logout" className="h-4 w-4" /> Sign out
                   </button>
                 </>
               ) : (
@@ -349,7 +349,7 @@ export const Header = () => {
                     }`
                   }
                 >
-                  <item.icon className="h-5 w-5" aria-hidden="true" />
+                  <AppIcon name={item.icon} className="h-5 w-5" />
                   {item.label}
                 </NavLink>
               </li>
@@ -363,7 +363,7 @@ export const Header = () => {
                 }}
                 className="flex h-16 w-full flex-col items-center justify-center gap-1 text-[11px] font-medium text-secondary-text transition-colors hover:text-primary-green"
               >
-                <Search className="h-5 w-5" aria-hidden="true" />
+                <AppIcon name="search" className="h-5 w-5" />
                 Search
               </button>
             </li>
@@ -378,7 +378,7 @@ export const Header = () => {
                 className="flex h-16 w-full flex-col items-center justify-center gap-1 text-[11px] font-medium text-secondary-text transition-colors hover:text-primary-green"
                 aria-label="Menu (long press for search)"
               >
-                <Menu className="h-5 w-5" aria-hidden="true" />
+                <AppIcon name="menu" className="h-5 w-5" />
                 Menu
               </button>
             </li>

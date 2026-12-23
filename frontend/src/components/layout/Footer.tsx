@@ -86,7 +86,17 @@ export const Footer = () => {
             <HeartPulse className="h-4 w-4 text-soft-sage" aria-hidden="true" />
             © {new Date().getFullYear()} WellNest. Feel better. Live better.
           </p>
-          <p>Educational content only · Not medical advice</p>
+          <p>
+            Educational content only · Not medical advice ·{' '}
+            <a
+              href="https://icons8.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-white"
+            >
+              Icons by Icons8
+            </a>
+          </p>
         </div>
       </div>
     </footer>

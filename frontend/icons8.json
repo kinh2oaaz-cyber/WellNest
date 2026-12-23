@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "icons": {
+    "pack": "m_outlined",
+    "sizes": [24],
+    "color": "#183F32",
+    "items": {
+      "home": { "id": "83246", "commonName": "home-page" },
+      "library": { "id": "85767", "commonName": "book" },
+      "selfcare": { "id": "Tl9XJ1hthdoo", "commonName": "female-meditation" },
+      "ai": { "id": "WmDgmNrDhz7f", "commonName": "chatbot" },
+      "dashboard": { "id": "aVHe2jHuORcA", "commonName": "dashboard-layout" },
+      "mood": { "id": "95308", "commonName": "smiling" },
+      "habits": { "id": "85038", "commonName": "like" },
+      "analytics": { "id": "86286", "commonName": "bar-chart" },
+      "search": { "id": "82712", "commonName": "search" },
+      "menu": { "id": "82749", "commonName": "menu" },
+      "close": { "id": "82771", "commonName": "delete-sign" },
+      "account": { "id": "82751", "commonName": "user" },
+      "logout": { "id": "82792", "commonName": "exit" },
+      "leaf": { "id": "101931", "commonName": "leaf" },
+      "info": { "id": "82742", "commonName": "info" },
+      "compass": { "id": "88004", "commonName": "compass" },
+      "chevron-down": { "id": "87345", "commonName": "chevron-down" },
+      "mail": { "id": "86840", "commonName": "mail" }
+    }
+  },
+  "tokens": { "iconColor": "--color-primary-green" }
+}
